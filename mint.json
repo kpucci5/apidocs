@@ -169,6 +169,44 @@
       "url": "https://personal.ai/blog"
     }
   ],
+  "redirects": [
+    {
+      "source": "/release-notes/updates/january",
+      "destination": "/release-notes/updates/january2025"
+    },
+    {
+      "source": "/release-notes/updates/february",
+      "destination": "/release-notes/updates/february2025"
+    },
+    {
+      "source": "/release-notes/updates/march",
+      "destination": "/release-notes/updates/march2025"
+    },
+    {
+      "source": "/release-notes/updates/april",
+      "destination": "/release-notes/updates/april2025"
+    },
+    {
+      "source": "/release-notes/updates/may",
+      "destination": "/release-notes/updates/may2025"
+    },
+    {
+      "source": "/release-notes/updates/june",
+      "destination": "/release-notes/updates/june2025"
+    },
+    {
+      "source": "/release-notes/updates/july",
+      "destination": "/release-notes/updates/july2025"
+    },
+    {
+      "source": "/release-notes/updates/september",
+      "destination": "/release-notes/updates/september2026"
+    },
+    {
+      "source": "/documentation/customization/persona-directive",
+      "destination": "/documentation/customization/persona-settings"
+    }
+  ],
   "footerSocials": {
     "x": "https://x.com/PersonalAI_",
     "facebook": "https://www.facebook.com/personalai",
