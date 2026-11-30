@@ -145,6 +145,7 @@
     {
       "group": "Updates",
       "pages": [
+        "release-notes/updates/november2026",
         "release-notes/updates/october2026",
         "release-notes/updates/september2026",
         "release-notes/updates/july2025",
