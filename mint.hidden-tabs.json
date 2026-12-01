@@ -1,0 +1,111 @@
+{
+  "_note": "Hidden from mint.json on 2026-12-01 (JSON can't hold comments). To restore: put these tabs back in mint.json 'tabs' and these groups back in 'navigation', and rename/remove 'primaryTab'.",
+  "tabs": [
+    {
+      "name": "Documentation",
+      "url": "documentation"
+    },
+    {
+      "name": "API Reference",
+      "url": "api-reference"
+    }
+  ],
+  "navigation": [
+    {
+      "group": "Getting Started",
+      "pages": [
+        "documentation/getting-started/introduction",
+        "documentation/getting-started/navigating-personal-ai",
+        "documentation/getting-started/compliance"
+      ]
+    },
+    {
+      "group": "Tips and Tricks",
+      "pages": [
+        "documentation/tips-and-tricks/tagging-files",
+        "documentation/tips-and-tricks/prompting",
+        "documentation/tips-and-tricks/toolbar"
+      ]
+    },
+    {
+      "group": "Customizing Your AI",
+      "pages": [
+        "documentation/customization/persona-settings",
+        "documentation/customization/publishing-your-ai",
+        "documentation/customization/channel-directive",
+        "documentation/customization/messaging-defaults",
+        "documentation/customization/advanced-settings"
+      ]
+    },
+    {
+      "group": "Training Your AI",
+      "pages": [
+        "documentation/training/memory-upload",
+        "documentation/training/memory-stack",
+        "documentation/training/upload-library",
+        "documentation/training/training-tools-in-the-document-editor",
+        "documentation/training/csv-processing",
+        "documentation/training/google-drive",
+        "documentation/training/one-drive",
+        "documentation/training/gmail",
+        "documentation/training/outlook",
+        "documentation/training/chrome-extension"
+      ]
+    },
+    {
+      "group": "Messaging Your AI",
+      "pages": [
+        "documentation/messaging/new-message",
+        "documentation/messaging/conversation-starters",
+        "documentation/messaging/message-bar-features",
+        "documentation/messaging/channel-creation",
+        "documentation/messaging/invite-to-chat",
+        "documentation/messaging/profile-page",
+        "documentation/messaging/multi-memory"
+      ]
+    },
+    {
+      "group": "Workspace Settings - Owners/Admins",
+      "pages": [
+        "documentation/workspace-settings/settings-owner",
+        "documentation/workspace-settings/channel-settings-owners",
+        "documentation/workspace-settings/transfer-ownership-owner",
+        "documentation/workspace-settings/create-new-persona",
+        "documentation/workspace-settings/share-persona",
+        "documentation/workspace-settings/delete-owner-account",
+        "documentation/workspace-settings/manage-persona-DM",
+        "documentation/workspace-settings/removal-of-workspace-member-admin",
+        "documentation/workspace-settings/settings-admin",
+        "documentation/workspace-settings/transfer-ownership",
+        "documentation/workspace-settings/workspace-settings"
+      ]
+    },
+    {
+      "group": "Workspace Settings - Member",
+      "pages": [
+        "documentation/workspace-settings/channel-settings-member",
+        "documentation/workspace-settings/settings-member"
+      ]
+    },
+    {
+      "group": "Workspace Settings - Persona-Level",
+      "pages": [
+        "documentation/workspace-settings/persona-level-settings"
+      ]
+    },
+    {
+      "group": "Personal AI APIs",
+      "pages": [
+        "api-reference/endpoint/ai-conversation",
+        "api-reference/endpoint/ai-instruction",
+        "api-reference/endpoint/ai-message",
+        "api-reference/endpoint/upload-document",
+        "api-reference/endpoint/upload-file",
+        "api-reference/endpoint/upload-url",
+        "api-reference/endpoint/ai-memory",
+        "api-reference/endpoint/get-document",
+        "api-reference/endpoint/update-document"
+      ]
+    }
+  ]
+}
