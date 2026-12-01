@@ -1,0 +1,35 @@
+---
+title: 'MCP Server'
+description: 'Connect Claude and other MCP clients to Composer'
+---
+
+## Overview
+
+Composer is also an [MCP](https://modelcontextprotocol.io) server. Any MCP client, such as Claude, can use your workspace's operations as tools.
+
+```
+https://composer.personal.ai/lab/api/v1/mcp
+```
+
+- **Transport:** streamable HTTP, with JSON responses
+- **Protocol versions:** `2025-06-18` and `2025-03-26`
+- **Methods:** `initialize`, `ping`, `tools/list`, `tools/call`
+
+## Authentication
+
+Send your API key as `Authorization: Bearer <your-api-key>` or `x-api-key`. Member keys can't use the MCP server.
+
+## Tools
+
+Each operation is a tool, named with `-` in place of `.`. For example, `agent.chat` is the tool `agent-chat`. Tools that don't change anything are marked read-only. Your key decides which tools you can call, in the same way as the rest of the API.
+
+Results come back as text content holding the operation's JSON output.
+
+## Example
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/mcp' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer <your-api-key>' \
+--data '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}'
+```

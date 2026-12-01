@@ -1,0 +1,46 @@
+---
+title: "Templates"
+description: "Start a new assistant from a ready-made setup."
+---
+
+A template is a ready-made setup for a new assistant. It includes a persona, tools, automations and vocabulary. Every assistant built from a template remembers which template, and which version of it, it came from.
+
+#### Built-in templates
+
+- **Core Assistant**: the general-purpose starting point.
+- **Personal Assistant**: an everyday assistant with calendar, file and voice access included by default.
+- **Executive Assistant**: built to manage email and scheduling, including drafting and sending drafts, reading attachments, and working with your calendar.
+- **Household Assistant**: built for a home. It keeps track of the family, who has what and when, the places and things in the house, what people like, and who can be reached. It can text and call, with the usual confirmation step. It doesn't include mail, file or calendar-account access. Set people up with it using the built-in **Household** [onboarding](/composer/admin/onboarding#built-in-onboardings).
+
+  Its caller-facing side, the **Family line**, answers calls and texts from the people in the family's life: a partner, kids, grandparents, the nanny. It passes on changes like "running late" or "can't make the pickup" as messages. If something sounds urgent, it gets it to you straight away. It only shares what you've made shareable.
+- **Smart Home**: for controlling smart-home devices.
+
+{/* TODO: confirm the one-line descriptions for Core Assistant and Smart Home */}
+
+#### Character and detail
+
+Two settings shape how an assistant talks:
+
+- **Character**: how it comes across, for example *Warm, unhurried and on their side. Kind, never stiff and never gushing.*
+- **Detail**: how much it says.
+  - **Brief**: one or two short sentences.
+  - **Standard** (the default).
+  - **Full**: what was done, what was found, and the options.
+
+Character changes how things are said, never the facts. A text message stays text-length even at **Full**, and voice and phone replies are always brief. The Household Assistant comes with a warm character and brief replies over text, WhatsApp and RCS.
+
+To change them for one assistant, open it in **Agents** and edit **Character** and **Detail** in **setup**. In a template, you can also set a different detail level for each channel. When you upgrade an assistant to a newer template version, its detail and voice settings are carried over one by one.
+
+#### Templates with a visitor side
+
+A template can also carry a **visitor side**: the rules, openings, skills and tools that callers get. A new assistant built from that template starts with the caller-facing setup already in place, instead of a blank receptionist.
+
+#### Keeping assistants up to date
+
+When a template gets a newer version, assistants built from it show that they've fallen behind.
+
+1. Open the assistant in **Agents**.
+2. Look for the template pill next to the assistant's name.
+3. Click **Upgrade**.
+
+Upgrades bring in the template's changes, including visitor-side changes, without overwriting your own customizations.

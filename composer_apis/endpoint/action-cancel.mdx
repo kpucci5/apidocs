@@ -1,0 +1,86 @@
+---
+title: 'Cancel Action'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/action.cancel'
+description: "Discard a pending action without running it"
+---
+
+## Overview
+
+Discards a pending action. Nothing is sent or changed.
+
+<Note>
+  Changes data, so it needs a key that isn't read-only.
+</Note>
+
+
+Operation name: `action.cancel`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="token" type="string" required>
+  The action's token, from List Pending Actions.
+  ```json Example
+  "token": "pa_8f7e6d5c"
+  ```
+</ParamField>
+
+```json Example Request
+{
+  "token": "pa_8f7e6d5c"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="cancelled" type="boolean">
+  True when the action was discarded.
+</ResponseField>
+
+<ResponseField name="summary" type="string">
+  What was discarded.
+</ResponseField>
+
+<ResponseField name="reason" type="string">
+  When `cancelled` is false: why, for example it was already confirmed or expired.
+</ResponseField>
+
+```json Example Success Response
+{
+  "cancelled": true,
+  "summary": "Email Dana about Thursday's service"
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/action.cancel' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"token": "pa_8f7e6d5c"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation (for example, a read-only key) |

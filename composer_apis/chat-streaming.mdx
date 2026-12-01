@@ -1,0 +1,133 @@
+---
+title: 'Chat (Streaming)'
+api: 'POST https://composer.personal.ai/lab/api/v1/agent.chat/stream'
+description: 'Receive an assistant reply as it is written'
+---
+
+## Overview
+
+Takes the same body as [Chat](/composer_apis/endpoint/agent-chat), but streams the reply back as [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) while the assistant writes it. Member keys can use it.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Body
+
+<ParamField body="agent_slug" type="string" required>
+  The assistant to talk to.
+</ParamField>
+
+<ParamField body="conversation_id" type="string" required>
+  The conversation, from [Create Conversation](/composer_apis/endpoint/conversation-create).
+</ParamField>
+
+<ParamField body="message" type="string" required>
+  Your message.
+</ParamField>
+
+<ParamField body="timezone" type="string" optional>
+  Your IANA time zone, for example `America/New_York`.
+</ParamField>
+
+<ParamField body="channel" type="string" optional>
+  The surface the message comes from, such as `sms`. Omit for a web chat.
+</ParamField>
+
+<ParamField body="attachments" type="array" optional>
+  Files attached to this message: `[{ filename, excerpt }]`. An attachment can also carry `image` (the `object_uri` of an [uploaded](/composer_apis/file-upload) image) and `mime`.
+</ParamField>
+
+```json Example Request
+{
+  "agent_slug": "my-assistant",
+  "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a",
+  "message": "Draw a chart of my sessions for the last six weeks",
+  "timezone": "America/New_York"
+}
+```
+
+---
+
+## Events
+
+The response is `text/event-stream`. Each event has a name and data:
+
+| Event | Data | When |
+| --- | --- | --- |
+| `run` | `{ "run_id" }` | Always first. Keep `run_id` to [stop the reply](/composer_apis/endpoint/run-cancel). |
+| `goal` | `{ "goal", "conversation_id" }` | The message opened or continued something the assistant is arranging with you. Send follow-ups to this `conversation_id`. |
+| `activity` | `{ "label", "iteration", "tool" }` | The assistant is using a tool, such as searching the web |
+| `token` | Plain text, not JSON | The next piece of the reply |
+| `connect` | JSON | The assistant needs you to connect an account first |
+| `done` | JSON, see below | The reply is complete |
+| `error` | Plain text | Something went wrong |
+
+The stream also sends keep-alive comments. Ignore them.
+
+### The `done` event
+
+<ResponseField name="response" type="string">
+  The full reply.
+</ResponseField>
+
+<ResponseField name="run_id" type="string">
+  The id of this turn.
+</ResponseField>
+
+<ResponseField name="conversation_id" type="string">
+  The conversation the turn landed in. Use this for follow-ups.
+</ResponseField>
+
+<ResponseField name="graphics" type="array">
+  Pictures or charts drawn in this reply.
+</ResponseField>
+
+<ResponseField name="places" type="array">
+  Places found on the map in this reply.
+</ResponseField>
+
+<ResponseField name="stopped" type="boolean">
+  True when the reply was [stopped](/composer_apis/endpoint/run-cancel) before it finished.
+</ResponseField>
+
+<ResponseField name="turn_ttft_ms" type="number">
+  Time to the first token of the reply, in milliseconds.
+</ResponseField>
+
+```text Example Stream
+event: run
+data: {"run_id":"3f8e2a1b-7c6d-4e5f-9a8b-0c1d2e3f4a5b"}
+
+event: activity
+data: {"label":"Drawing","iteration":1,"tool":"make_graphic"}
+
+event: token
+data: Here it is.
+
+event: done
+data: {"response":"Here it is.","run_id":"3f8e2a1b-7c6d-4e5f-9a8b-0c1d2e3f4a5b","conversation_id":"9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a","graphics":[{"title":"Weekly sessions, last six weeks"}],"places":[],"stopped":false}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --no-buffer --request POST 'https://composer.personal.ai/lab/api/v1/agent.chat/stream' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"agent_slug": "my-assistant", "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a", "message": "Draw a chart of my sessions for the last six weeks"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | `conversation_id` isn't a valid id |
+| 401 | Missing or invalid API key |
+| 403 | This key can't post in this conversation |
+| 404 | No assistant or conversation with that id |

@@ -1,0 +1,135 @@
+---
+title: 'Chat'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/agent.chat'
+description: "Send a message to an assistant and get its reply"
+---
+
+## Overview
+
+Sends one message to an assistant in a conversation and returns the reply once it is complete. To receive the reply as it is written, use [Chat (Streaming)](/composer_apis/chat-streaming).
+
+The reply's `conversation_id` can differ from the one you sent, for example when your message continues something the assistant is [already arranging with you](/composer/assistant/handing-off-tasks#when-your-assistant-needs-more-from-you). Send follow-up messages to the returned `conversation_id`.
+
+
+Operation name: `agent.chat`. Member keys can call it.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="agent_slug" type="string" required>
+  The assistant to talk to.
+  ```json Example
+  "agent_slug": "my-assistant"
+  ```
+</ParamField>
+
+<ParamField body="conversation_id" type="string" required>
+  The conversation, from Create Conversation.
+  ```json Example
+  "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a"
+  ```
+</ParamField>
+
+<ParamField body="message" type="string" required>
+  Your message.
+  ```json Example
+  "message": "What's on tomorrow?"
+  ```
+</ParamField>
+
+<ParamField body="timezone" type="string" optional>
+  Your IANA time zone, for example `America/New_York`. Send it on every message so "today" and "tomorrow" mean your day.
+  ```json Example
+  "timezone": "America/New_York"
+  ```
+</ParamField>
+
+<ParamField body="channel" type="string" optional>
+  The surface the message comes from, such as `sms`. It shapes the reply (plain and short for a text, markdown on the web). Omit for a web chat.
+</ParamField>
+
+<ParamField body="attachments" type="array" optional>
+  Files attached to this message: `[{ filename, excerpt }]`, where `excerpt` is the file's text (for example from [Ingest File](/composer_apis/endpoint/ingest-file) with `excerpt_chars`).
+</ParamField>
+
+<ParamField body="as_subject" type="boolean" optional>
+  Admin only. Set to true to speak as the person a conversation belongs to, when that person isn't you. Default false.
+</ParamField>
+
+```json Example Request
+{
+  "agent_slug": "my-assistant",
+  "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a",
+  "message": "What's on tomorrow?",
+  "timezone": "America/New_York"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="response" type="string">
+  The assistant's reply.
+</ResponseField>
+
+<ResponseField name="conversation_id" type="string">
+  The conversation the turn landed in. Use this for follow-ups.
+</ResponseField>
+
+<ResponseField name="run_id" type="string">
+  The id of this turn.
+</ResponseField>
+
+<ResponseField name="graphics" type="array">
+  Pictures or charts drawn in this reply.
+</ResponseField>
+
+<ResponseField name="places" type="array">
+  Places found on the map in this reply.
+</ResponseField>
+
+<ResponseField name="goal" type="object">
+  Present when the message opened or continued something the assistant is arranging with you.
+</ResponseField>
+
+```json Example Success Response
+{
+  "response": "Tomorrow you have the dentist at 9:30 and Emma's swimming at 4pm.",
+  "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a",
+  "run_id": "3f8e2a1b-7c6d-4e5f-9a8b-0c1d2e3f4a5b",
+  "graphics": [],
+  "places": []
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/agent.chat' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"agent_slug": "my-assistant", "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a", "message": "What'\''s on tomorrow?", "timezone": "America/New_York"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation |

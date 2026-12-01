@@ -1,0 +1,69 @@
+---
+title: 'List Operations'
+api: 'GET https://composer.personal.ai/lab/api/v1/operations'
+description: 'List every operation, with its input and output schemas'
+---
+
+## Overview
+
+Returns every operation available, with a description and JSON Schemas (draft 2020-12) for its input and output. Use it to discover operations beyond the ones in this reference.
+
+<Note>
+  Member keys can't list operations.
+</Note>
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+---
+
+## Response
+
+An array of operations:
+
+<ResponseField name="name" type="string">
+  The operation's name. Call it at `POST /op/{name}`.
+</ResponseField>
+
+<ResponseField name="description" type="string">
+  What the operation does.
+</ResponseField>
+
+<ResponseField name="input_schema" type="object">
+  JSON Schema for the request body.
+</ResponseField>
+
+<ResponseField name="output_schema" type="object">
+  JSON Schema for the response.
+</ResponseField>
+
+<ResponseField name="mutates" type="boolean">
+  True when the operation changes data. Read-only keys can't call these.
+</ResponseField>
+
+```json Example Success Response
+[
+  {
+    "name": "agent.get",
+    "description": "Fetch one agent by slug. ...",
+    "input_schema": {
+      "type": "object",
+      "properties": { "slug": { "type": "string" } },
+      "required": ["slug"]
+    },
+    "output_schema": { "type": "object" },
+    "mutates": false
+  }
+]
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl 'https://composer.personal.ai/lab/api/v1/operations' \
+--header 'x-api-key: <your-api-key>'
+```

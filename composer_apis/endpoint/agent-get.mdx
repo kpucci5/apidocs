@@ -1,0 +1,114 @@
+---
+title: 'Get Agent'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/agent.get'
+description: "Fetch one assistant by its slug"
+---
+
+## Overview
+
+Returns one assistant's configuration, its owner record and its template standing.
+
+
+Operation name: `agent.get`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="slug" type="string" required>
+  The assistant's slug, from List Agents.
+  ```json Example
+  "slug": "my-assistant"
+  ```
+</ParamField>
+
+```json Example Request
+{
+  "slug": "my-assistant"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="id" type="string">
+  The assistant's id.
+</ResponseField>
+
+<ResponseField name="slug" type="string">
+  The assistant's slug.
+</ResponseField>
+
+<ResponseField name="display_name" type="string">
+  The assistant's name.
+</ResponseField>
+
+<ResponseField name="config" type="object">
+  The assistant's configuration.
+</ResponseField>
+
+<ResponseField name="created_at" type="string">
+  When it was created (RFC 3339).
+</ResponseField>
+
+<ResponseField name="owner" type="object | null">
+  `{ identity_id, display_name, basis, email }`. `basis` is `human_confirmed` (a connected account), `operator_asserted` (set by an admin) or `self_reported`.
+</ResponseField>
+
+<ResponseField name="template" type="object | null">
+  `{ name, version, current_version, behind, onboarding }`.
+</ResponseField>
+
+```json Example Success Response
+{
+  "id": "0b6f6f0e-2c1a-4c55-9d2a-6b8f1d1f2a10",
+  "slug": "my-assistant",
+  "display_name": "Iris",
+  "config": {},
+  "created_at": "2026-11-20T15:04:05Z",
+  "owner": {
+    "identity_id": "5d1c3a52-8f1e-4b7e-9c0a-2a4f8e6b9d31",
+    "display_name": "Alex Rivera",
+    "basis": "human_confirmed",
+    "email": "alex@example.com"
+  },
+  "template": {
+    "name": "Core Assistant",
+    "version": 12,
+    "current_version": 12,
+    "behind": false,
+    "onboarding": null
+  }
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/agent.get' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"slug": "my-assistant"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation |

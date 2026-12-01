@@ -1,0 +1,85 @@
+---
+title: 'List Agents'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/agent.list'
+description: "List every assistant in your workspace"
+---
+
+## Overview
+
+Returns every assistant (agent) in the workspace, newest first, including where each one stands against the template it was built from.
+
+
+Operation name: `agent.list`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+No fields. Send an empty JSON object.
+
+```json Example Request
+{}
+```
+
+---
+
+## Response
+
+<ResponseField name="agents" type="array">
+  The assistants, newest first. Each has `id`, `slug`, `display_name`, `config`, `created_at` and `template`.
+</ResponseField>
+
+<ResponseField name="agents[].template" type="object | null">
+  `{ name, version, current_version, behind, onboarding }`. `behind` is true when a template upgrade is waiting. Null for an assistant built from no template.
+</ResponseField>
+
+```json Example Success Response
+{
+  "agents": [
+    {
+      "id": "0b6f6f0e-2c1a-4c55-9d2a-6b8f1d1f2a10",
+      "slug": "my-assistant",
+      "display_name": "Iris",
+      "config": {},
+      "created_at": "2026-11-20T15:04:05Z",
+      "template": {
+        "name": "Core Assistant",
+        "version": 12,
+        "current_version": 12,
+        "behind": false,
+        "onboarding": null
+      }
+    }
+  ]
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/agent.list' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation |

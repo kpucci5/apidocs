@@ -1,0 +1,122 @@
+---
+title: 'Create Onboarding Link'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/onboarding.link'
+description: "Create a setup link for one person"
+---
+
+## Overview
+
+Creates a link to one of your live [onboardings](/composer/admin/onboarding) for a specific person. Whoever opens it talks to the setup assistant. No account or key is needed.
+
+<Warning>
+  The link works like a password for that one conversation. Send it only to the person it is for.
+</Warning>
+
+<Note>
+  Requires an admin key.
+</Note>
+
+
+Operation name: `onboarding.link`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="onboarding" type="string" required>
+  The name of a live onboarding.
+  ```json Example
+  "onboarding": "New customer"
+  ```
+</ParamField>
+
+<ParamField body="label" type="string" optional>
+  Who it is for, such as "Drew at Meridian".
+  ```json Example
+  "label": "Drew at Meridian"
+  ```
+</ParamField>
+
+<ParamField body="hours" type="integer" optional>
+  How long it stays open, 1–2160 hours. Default 72.
+  ```json Example
+  "hours": 72
+  ```
+</ParamField>
+
+<ParamField body="max_uses" type="integer" optional>
+  How many times it can be opened. Omit for no limit until it expires.
+</ParamField>
+
+<ParamField body="known" type="object" optional>
+  Details you already have, such as `{"first_name": "Drew", "email": "drew@example.com"}`, so the person isn't asked for them again.
+</ParamField>
+
+```json Example Request
+{
+  "onboarding": "New customer",
+  "label": "Drew at Meridian",
+  "hours": 72
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="id" type="string">
+  The link's id. Use it to revoke the link.
+</ResponseField>
+
+<ResponseField name="url" type="string">
+  The link to send.
+</ResponseField>
+
+<ResponseField name="expires_at" type="string">
+  When it stops working.
+</ResponseField>
+
+<ResponseField name="max_uses" type="integer | null">
+  How many opens are allowed.
+</ResponseField>
+
+```json Example Success Response
+{
+  "id": "2b3c4d5e-6f70-4812-9a3b-4c5d6e7f8091",
+  "onboarding": "New customer",
+  "url": "https://composer.personal.ai/onboard/AbC123...",
+  "label": "Drew at Meridian",
+  "expires_at": "2026-12-03T12:00:00Z",
+  "max_uses": null
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/onboarding.link' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"onboarding": "New customer", "label": "Drew at Meridian", "hours": 72}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation (it needs an admin key) |

@@ -1,0 +1,93 @@
+---
+title: 'Emit Event'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/event.emit'
+description: "Send an event that can start recipes"
+---
+
+## Overview
+
+Publishes an event in your workspace. Any [recipe](/composer/assistant/skills-and-recipes) that runs on that event type starts. For events coming from a device or outside system, use [Inbound Webhooks](/composer_apis/inbound-webhooks).
+
+<Note>
+  Changes data, so it needs a key that isn't read-only.
+</Note>
+
+
+Operation name: `event.emit`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="event_type" type="string" required>
+  The event type, such as `doc.uploaded`. Recipes match on this.
+  ```json Example
+  "event_type": "doc.uploaded"
+  ```
+</ParamField>
+
+<ParamField body="data" type="object" optional>
+  The event's details.
+</ParamField>
+
+<ParamField body="subject" type="string" optional>
+  The id of what the event is about.
+</ParamField>
+
+```json Example Request
+{
+  "event_type": "doc.uploaded",
+  "data": {
+    "filename": "menu.pdf"
+  }
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="emitted" type="boolean">
+  True when the event was published.
+</ResponseField>
+
+<ResponseField name="type" type="string">
+  The event type.
+</ResponseField>
+
+```json Example Success Response
+{
+  "emitted": true,
+  "type": "doc.uploaded"
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/event.emit' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"event_type": "doc.uploaded", "data": {"filename": "menu.pdf"}}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation (for example, a read-only key) |

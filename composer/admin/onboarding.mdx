@@ -1,0 +1,147 @@
+---
+title: "Setting Up Onboarding"
+description: "Build the guided setup that turns a new customer into someone with their own assistant."
+---
+
+An **onboarding** is the guided conversation a new person goes through to get their own assistant. You decide what it asks, where it runs, how its page looks and what gets built at the end. People reach it through a link, a QR code or a phone number.
+
+To manage onboardings, go to **Organization** › **Onboarding**. You need admin access.
+
+<Frame>
+  <img src="/composer_images/onboarding-list.png" alt="The Onboarding tab, listing onboardings with what each creates, its channels, questions, final steps, state and runs" />
+</Frame>
+
+The **onboardings** view lists each onboarding with what it creates, its channels, how many questions it asks, the steps it ends with, whether it's **live** or **draft**, and how many runs are open or done. Switch to **runs** to see the people going through them.
+
+### Creating an onboarding
+
+<Steps>
+  <Step title="Start a new one">
+    Click **New onboarding**. Give it a name and a page title. Then choose the template it talks as (usually **Onboarder**) and the assistant it builds at the end, for example **Core Assistant**. To only collect answers without building anything, choose **— nothing, it only collects —**.
+  </Step>
+  <Step title="Add what it collects">
+    The first stage is always the person. Click **Add a stage** to collect more, such as their business or a list of family members. Each stage asks about one kind of thing, either **one object** or **a list**.
+  </Step>
+  <Step title="Create it">
+    Click **Create as draft**. It opens in the editor, ready for you to fill in.
+  </Step>
+</Steps>
+
+<Tip>
+  You can also start from an existing onboarding. Open it and click **Clone**. Built-in onboardings can't be edited directly, so use **Clone to edit** to make your own copy.
+</Tip>
+
+### Built-in onboardings
+
+Every workspace comes with two ready-made onboardings. Both start as drafts, so clone one to use it.
+
+| Onboarding | Builds | What it asks |
+|---|---|---|
+| **Core Provisioner** | Core Assistant | Name, email and phone. Optionally gets them a number and connects their email. |
+| **Household** | Household Assistant | Who lives with them, where home is, who helps out (grandparents, a nanny, a dog walker), and what matters most at home. After setup, short daily check-in cards ask about the household's weekly rhythm, each person's week, and what each helper does. |
+
+The Household onboarding connects each person named to the person being set up, as family or as a helper, so "my nanny" means the right person from day one. Someone who lives alone can say so and move on.
+
+### The editor
+
+The editor has seven numbered sections.
+
+#### 1. Who talks
+
+The template the setup conversation talks as, the assistant it creates at the end, and the list of things it says the new assistant will be able to do.
+
+#### 2. What it collects
+
+The questions, stage by stage.
+
+- **How questions are asked.** Choose **asked exactly as written**, or **in the assistant's own words** so the setup assistant phrases each question itself.
+- **Question wording.** Edit the wording and click **save**. To change the wording for this onboarding only, use **word it for this stage**.
+- **Why I ask.** Add a short note that appears under the question.
+- **Tap-to-answer choices.** Add pills that people can tap instead of typing.
+- **Optional questions.** Tick **ask** to include an optional question. People can easily decline it.
+- **Uploads.** Tick **people can upload a file of them** to let people fill a list from a file. Each row becomes an entry.
+- **Look it up.** Let the setup assistant search the web or the map and offer what it finds. It's only recorded when the person presses **Use these**.
+
+Which questions exist, and whether each is required or optional, is set in **Organization** › **Vocabulary**. See [Vocabulary](/composer/memory/vocabulary).
+
+Click **Add documents** to add a stage where people upload documents. Choose whether they go into the assistant's **knowledge base**, and whether they're **for the assistant only** or **callers hear it too**.
+
+Click **Add a check-in** to ask follow-up questions about each entry in an earlier list. For example, after "Who lives with you?" collects Ela and Bella, a check-in can ask about Ela's week and then Bella's.
+
+- **for each of**: the earlier list it asks about. If the list is empty, the check-in is skipped.
+- **asked**: **during setup**, or **after setup, as check-ins**. Check-ins arrive as cards, up to the number you set per check-in, one a day.
+- **it**: **keeps entries on their schedule**, for things like activities and routines, or **asks fields of each**.
+- **questions**: **as written**, or **the assistant writes them**. Add a **hint** to steer what the assistant asks about.
+
+A list question can be answered all at once ("Ela, Bella and my mom"). People can tap **That's all** when there's no one else to add.
+
+#### 3. Where it can run
+
+Turn on the channels people can use: **web**, **SMS** or **voice**.
+
+#### 4. How people reach it
+
+- **A link** is for one specific person. Enter who it's for and click **New link**, then use **copy** to share it.
+- **An invite** is a QR code for a poster or front desk. Each person who scans it gets their own private session. Enter where it will be shown and click **New invite**.
+- **A number** lets people reach the onboarding by text or call (for SMS and voice). Use an existing number or click **Get a new number**.
+
+You can **revoke** a link or **stop** an invite at any time. Links and invites only work once the onboarding is live.
+
+#### 5. Where the answers land
+
+Where each answer is saved: on the person, the business, their workspace, the assistant, what it knows, or what callers may hear. Tick **This sets up a business** to build a workspace for a business.
+
+For a list of people, choose **role from** to pick which answer says who each one is to the person, such as *daughter* or *nanny*. Then choose a **category**, like family, household or service. A role the assistant already knows keeps its own category. Without a category, the people in the list aren't connected to the person.
+
+Anything a person mentions that isn't a direct answer is kept too, so their assistant knows it from the start.
+
+#### 6. What happens at the end
+
+The steps that run once all the answers are in. Choose from **add a step…**:
+
+| Step | What it does |
+|---|---|
+| create workspace | Creates a workspace for the business |
+| create agent | Builds the assistant |
+| make receptionist | Sets up the caller-facing side |
+| order number / attach number / provision number | Gets a phone number and attaches it to the assistant |
+| connect service | Asks the person to sign in with Google or Microsoft |
+| forward calls | Walks the person through [call forwarding](/composer/phone/call-forwarding) |
+| send contact card | Sends the person a contact card for their assistant |
+| hand over | Gives the person their assistant and continues the conversation with it |
+| share key | Shows the person their personal access key |
+
+Use **↑** and **↓** to reorder steps. A step order that can't work is refused with an explanation. Steps added automatically appear dashed. Click **place it** to put one where you want it.
+
+#### 7. How its page looks
+
+- **Branding**: the name in the header, what the assistant is called, a badge image, and light or dark colors.
+- **Intro screen**: an opening line, a start button, and what the person will get. Leave the title empty for no intro screen.
+- **Skin**: download the stock skin, upload your own, or go **back to stock**.
+
+### Going live
+
+Click **Go live**. The onboarding needs at least one channel and wording for every required question. If anything is missing, you'll see what. To make changes without new people starting, click **Back to draft**.
+
+### Watching runs
+
+Switch to **runs** to see each person, the onboarding they're in, its state, and what was built. Click a person to see what they've told it. You can edit an answer by clicking it.
+
+Ordering a phone number costs money, so it waits for an admin.
+
+1. Open the person's run.
+2. Click **Confirm and finish**.
+3. Review the steps and click **Confirm**.
+
+<Tip>
+  To skip the sign-off, go to section 6, find **Numbers without a sign-off**, click **Allow…**, and set how many numbers can be ordered without asking.
+</Tip>
+
+### Moving an onboarding to another workspace
+
+1. Open the onboarding and click **Export** to download it.
+2. In the other workspace, go to **Organization** › **Onboarding** and click **Import…**.
+3. For anything that's already there but different, choose **Keep what is here** or **Replace with the file's**.
+4. Click **Import**.
+
+The onboarding arrives as a draft. Runs, links and numbers are never copied.

@@ -1,0 +1,77 @@
+---
+title: 'Forget Fact'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/fact.forget'
+description: "Delete a fact from memory"
+---
+
+## Overview
+
+Deletes one fact by its id.
+
+<Note>
+  Changes data, so it needs a key that isn't read-only.
+</Note>
+
+
+Operation name: `fact.forget`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="fact_id" type="string" required>
+  The fact to delete, from List Facts or Set Fact.
+  ```json Example
+  "fact_id": "e2d1c0b9-a8f7-4e6d-5c4b-3a2f1e0d9c8b"
+  ```
+</ParamField>
+
+```json Example Request
+{
+  "fact_id": "e2d1c0b9-a8f7-4e6d-5c4b-3a2f1e0d9c8b"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="removed" type="boolean">
+  True if a fact was deleted, false if none had that id.
+</ResponseField>
+
+```json Example Success Response
+{
+  "removed": true
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/fact.forget' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"fact_id": "e2d1c0b9-a8f7-4e6d-5c4b-3a2f1e0d9c8b"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation (for example, a read-only key) |

@@ -1,0 +1,110 @@
+---
+title: 'Add Knowledge'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/knowledge.add'
+description: "Teach an assistant a piece of text"
+---
+
+## Overview
+
+Saves a piece of text to a knowledge collection so the assistant can recall it. Pass `document_id` to add to an existing document instead of creating a new one.
+
+<Note>
+  Changes data, so it needs a key that isn't read-only.
+</Note>
+
+
+Operation name: `knowledge.add`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="content" type="string" required>
+  The text to save.
+  ```json Example
+  "content": "We close at 3pm on public holidays."
+  ```
+</ParamField>
+
+<ParamField body="agent" type="string" optional>
+  The assistant this knowledge is for.
+  ```json Example
+  "agent": "my-assistant"
+  ```
+</ParamField>
+
+<ParamField body="collection" type="string" optional>
+  The collection to add to. Default `semantic`.
+</ParamField>
+
+<ParamField body="title" type="string" optional>
+  A title, when creating a new document.
+  ```json Example
+  "title": "Holiday hours"
+  ```
+</ParamField>
+
+<ParamField body="document_id" type="string" optional>
+  Add to this existing document instead of creating one.
+</ParamField>
+
+<ParamField body="metadata" type="object" optional>
+  Extra details returned with the text when it is recalled, such as its source.
+</ParamField>
+
+```json Example Request
+{
+  "content": "We close at 3pm on public holidays.",
+  "agent": "my-assistant",
+  "title": "Holiday hours"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="document_id" type="string">
+  The document the text was saved to.
+</ResponseField>
+
+<ResponseField name="chunk_id" type="string">
+  The id of the saved piece.
+</ResponseField>
+
+```json Example Success Response
+{
+  "document_id": "c41d2e7a-6b5f-4a3e-8d9c-0b1a2f3e4d5c",
+  "chunk_id": "7e6d5c4b-3a2f-4e1d-9c8b-a7f6e5d4c3b2"
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/knowledge.add' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"content": "We close at 3pm on public holidays.", "agent": "my-assistant", "title": "Holiday hours"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation (for example, a read-only key) |

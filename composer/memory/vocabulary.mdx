@@ -1,0 +1,51 @@
+---
+title: "Vocabulary"
+description: "Define the kinds of things your assistant keeps track of."
+---
+
+Vocabulary is the shape of your assistant's memory. It decides what your assistant tracks and which details it records. Every workspace starts with built-in vocabulary, such as people, products and orders, and you can add your own.
+
+#### The building blocks
+
+- **Kinds**: types of things, like *product*, *booking* or *pet*. A kind can be a kind of another kind and inherit its fields.
+- **Fields**: details on a kind, like *price*, *size* or *due date*. Fields can be required or optional.
+- **Connections**: how two kinds relate, like *a customer placed an order*.
+
+### Opening Vocabulary
+
+- For the whole workspace, go to **Organization** › **Vocabulary**.
+- For one assistant, open it in **Agents** and go to its **Vocabulary** section.
+
+<Frame>
+  <img src="/composer_images/vocabulary.png" alt="The Vocabulary screen showing the product kind, with its description, examples, Mentioned again setting and fields" />
+</Frame>
+
+Your own kinds are listed on the left, with how many records each has. Retired kinds are listed separately, and built-in kinds sit under **Built-in**. Select a kind to edit its description and examples, choose whether a repeated mention is **the same one** or **a new one every time**, and manage its fields.
+
+### Adding a kind
+
+1. In **Vocabulary**, click **+ New kind**.
+2. Give it a name and a description. Click **Write it for me** to draft a description and examples, then edit them as needed.
+3. Choose what it's a kind of. It inherits that kind's fields, which are shown on the kind.
+4. Add fields and connections. When you connect two kinds, you can search for an existing kind, reuse it, or create one on the spot.
+5. Save.
+
+<Tip>
+  Under **Mentioned again**, choose **a new one every time** for kinds like orders or bookings, where every mention is a new record rather than an update to an old one.
+</Tip>
+
+### Testing before you save
+
+Use **Try a sentence** to see what your assistant would remember from something like "Anna ordered two bags of sugar", without storing anything.
+
+### Changing vocabulary that's in use
+
+- Before you make a field required, you'll see how many existing records would be affected.
+- A kind that's already in use is **retired** instead of deleted. Its name and field types are then locked.
+- Vocabulary that a live setup flow depends on can't be deleted.
+
+### Next steps
+
+<Card title="Computed Fields" icon="calculator" href="/composer/memory/computed-fields">
+  Let a field work out its own value from a formula.
+</Card>
