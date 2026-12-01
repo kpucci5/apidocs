@@ -1,0 +1,129 @@
+---
+title: 'Create Onboarding Invite'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/onboarding.invite'
+description: "Create a QR code anyone can scan to start setup"
+---
+
+## Overview
+
+Creates an invite to a live onboarding, ready to print as a QR code. Every person who opens it gets their own private setup conversation.
+
+<Note>
+  Requires an admin key.
+</Note>
+
+
+Operation name: `onboarding.invite`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="onboarding" type="string" required>
+  The name of a live onboarding.
+  ```json Example
+  "onboarding": "New customer"
+  ```
+</ParamField>
+
+<ParamField body="label" type="string" optional>
+  Where it will be shown, such as "front desk poster".
+  ```json Example
+  "label": "front desk poster"
+  ```
+</ParamField>
+
+<ParamField body="hours" type="integer" optional>
+  How long it keeps working, 1–8760 hours. Default 720 (30 days).
+  ```json Example
+  "hours": 720
+  ```
+</ParamField>
+
+<ParamField body="session_hours" type="integer" optional>
+  How long each person's conversation stays open, 1–2160 hours. Default 72.
+</ParamField>
+
+<ParamField body="max_sessions" type="integer" optional>
+  How many people can use it in total. Omit for no limit.
+</ParamField>
+
+<ParamField body="known" type="object" optional>
+  Details to prefill for everyone who uses it.
+</ParamField>
+
+```json Example Request
+{
+  "onboarding": "New customer",
+  "label": "front desk poster"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="id" type="string">
+  The invite's id.
+</ResponseField>
+
+<ResponseField name="url" type="string">
+  The invite link.
+</ResponseField>
+
+<ResponseField name="qr_svg" type="string">
+  The QR code as SVG, ready to place.
+</ResponseField>
+
+<ResponseField name="qr_payload" type="string">
+  The URL inside the QR code.
+</ResponseField>
+
+<ResponseField name="expires_at" type="string">
+  When it stops working.
+</ResponseField>
+
+```json Example Success Response
+{
+  "id": "4d5e6f70-8192-4a3b-b4c5-d6e7f8091a2b",
+  "onboarding": "New customer",
+  "url": "https://composer.personal.ai/onboard/i/XyZ789...",
+  "path": "/onboard/i/XyZ789...",
+  "qr_payload": "https://composer.personal.ai/onboard/i/XyZ789...",
+  "qr_svg": "<svg ...>",
+  "label": "front desk poster",
+  "expires_at": "2026-12-30T12:00:00Z",
+  "max_sessions": null,
+  "session_hours": 72
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/onboarding.invite' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"onboarding": "New customer", "label": "front desk poster"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation (it needs an admin key) |

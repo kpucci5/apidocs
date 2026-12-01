@@ -1,0 +1,84 @@
+---
+title: 'List Pending Actions'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/action.pending.list'
+description: "List actions waiting for your confirmation"
+---
+
+## Overview
+
+Lists the actions your assistants want to take that are waiting for you to [confirm](/composer/assistant/confirmations), such as sending an email.
+
+
+Operation name: `action.pending.list`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+No fields. Send an empty JSON object.
+
+```json Example Request
+{}
+```
+
+---
+
+## Response
+
+<ResponseField name="pending" type="array">
+  Each has `token`, `action_id`, `tool`, `class`, `summary` and `expires_at`.
+</ResponseField>
+
+<ResponseField name="pending[].class" type="string">
+  `outward` (reaches someone else), `standing` or `destructive`.
+</ResponseField>
+
+<ResponseField name="pending[].token" type="string">
+  Pass this to Confirm Action or Cancel Action.
+</ResponseField>
+
+```json Example Success Response
+{
+  "pending": [
+    {
+      "token": "pa_8f7e6d5c",
+      "action_id": "a1b2c3d4",
+      "tool": "send_email",
+      "class": "outward",
+      "summary": "Email Dana about Thursday's service",
+      "fanout_json": null,
+      "expires_at": "2026-11-30T20:00:00Z"
+    }
+  ]
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/action.pending.list' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation |

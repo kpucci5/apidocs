@@ -1,0 +1,92 @@
+---
+title: 'Create Conversation'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/conversation.create'
+description: "Open a new conversation with an assistant"
+---
+
+## Overview
+
+Opens a conversation (thread) with an assistant. Pass the returned `conversation_id` to [Chat](/composer_apis/endpoint/agent-chat) to talk in it.
+
+
+Operation name: `conversation.create`. Member keys can call it.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="agent_slug" type="string" required>
+  The assistant the conversation is with.
+  ```json Example
+  "agent_slug": "my-assistant"
+  ```
+</ParamField>
+
+<ParamField body="title" type="string" optional>
+  A title for the conversation.
+  ```json Example
+  "title": "Weekly planning"
+  ```
+</ParamField>
+
+<ParamField body="subject_id" type="string" optional>
+  The id of the person the conversation is with. Defaults to the caller.
+</ParamField>
+
+<ParamField body="kind" type="string" optional>
+  `normal` (default) or `debug`.
+  ```json Example
+  "kind": "normal"
+  ```
+</ParamField>
+
+```json Example Request
+{
+  "agent_slug": "my-assistant",
+  "title": "Weekly planning"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="conversation_id" type="string">
+  The new conversation's id.
+</ResponseField>
+
+```json Example Success Response
+{
+  "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a"
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/conversation.create' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"agent_slug": "my-assistant", "title": "Weekly planning"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation |

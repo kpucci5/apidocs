@@ -1,0 +1,99 @@
+---
+title: 'Inbound Webhooks'
+api: 'POST https://composer.personal.ai/hook/v1/{instance}'
+description: 'Send events from a device or outside system to start recipes'
+---
+
+## Overview
+
+Lets a device or another system, such as a doorbell, a POS or a form tool, send events into Composer. Each accepted event can start a [recipe](/composer/assistant/skills-and-recipes).
+
+Each device is registered as an **instance**, declares the event types it sends, and has its own webhook key. A webhook key can only send events for its own instance.
+
+To see what a device has sent and why anything was refused, use [List Webhook Deliveries](/composer_apis/endpoint/webhook-deliveries).
+
+## Authorization
+
+<ParamField header="x-api-key" type="string" required>
+  The device's webhook key. `Authorization: Bearer <key>` also works.
+</ParamField>
+
+## Path
+
+<ParamField path="instance" type="string" required>
+  The device's instance slug.
+</ParamField>
+
+## Body
+
+<ParamField body="type" type="string" required>
+  The event type. It must be one the instance declares.
+  ```json Example
+  "type": "doorbell.pressed"
+  ```
+</ParamField>
+
+<ParamField body="data" type="object" optional>
+  The event's details. Checked against the event type's schema.
+</ParamField>
+
+<ParamField body="id" type="string" optional>
+  Your own id for the event. An event sent again with the same `id` is accepted once.
+</ParamField>
+
+<ParamField body="version" type="integer" optional>
+  The event type's version. Default 1.
+</ParamField>
+
+```json Example Request
+{
+  "type": "doorbell.pressed",
+  "id": "evt_01",
+  "data": { "door": "front" }
+}
+```
+
+---
+
+## Response
+
+`202 Accepted` for a new event:
+
+```json Example Success Response
+{
+  "accepted": true,
+  "event_id": "8c7b6a59-4837-4261-9f0e-1d2c3b4a5968",
+  "type": "doorbell.pressed"
+}
+```
+
+`200` for an event with an `id` that was already received:
+
+```json
+{ "accepted": true, "duplicate": true }
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/hook/v1/front-door' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <webhook-key>' \
+--data '{"type": "doorbell.pressed", "id": "evt_01", "data": {"door": "front"}}'
+```
+
+---
+
+## Error Codes
+
+Errors come back as JSON: `{ "error": "..." }`.
+
+| Code | Description |
+| --- | --- |
+| 400 | The body isn't valid JSON, has no `type`, or `data` doesn't match the event type's schema |
+| 401 | Missing or invalid key |
+| 403 | The key doesn't belong to this instance, or the instance doesn't declare this event type |
+| 413 | The body is larger than 64 KB |
+| 429 | More than 120 events in a minute from this instance |

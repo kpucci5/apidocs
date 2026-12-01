@@ -1,0 +1,70 @@
+---
+title: 'Upload a File'
+api: 'PUT https://composer.personal.ai/lab/api/v1/blob/{filename}'
+description: 'Upload a file of any size, then ingest it'
+---
+
+## Overview
+
+Uploads a file's raw bytes. The returned `object_uri` is what you pass to [Ingest File](/composer_apis/endpoint/ingest-file) as `uri`, or to [Chat (Streaming)](/composer_apis/chat-streaming) as an attachment's `image`.
+
+There's no size limit on this route. For small files, you can skip it and send the file to Ingest File inline as `content_b64`.
+
+<Note>
+  Requires a key that isn't read-only. Member keys can't upload.
+</Note>
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Path
+
+<ParamField path="filename" type="string" required>
+  The file's name, such as `menu.pdf`.
+</ParamField>
+
+## Body
+
+The file's raw bytes.
+
+---
+
+## Response
+
+<ResponseField name="object_uri" type="string">
+  Where the file is stored. Pass it to Ingest File as `uri`.
+</ResponseField>
+
+<ResponseField name="bytes" type="integer">
+  The file's size.
+</ResponseField>
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request PUT 'https://composer.personal.ai/lab/api/v1/blob/menu.pdf' \
+--header 'x-api-key: <your-api-key>' \
+--data-binary '@menu.pdf'
+```
+
+Then ingest it:
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/ingest.file' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"uri": "<object_uri>", "filename": "menu.pdf", "agent": "my-assistant", "mode": "deep"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 401 | Missing or invalid API key |
+| 403 | This key can't upload (read-only or member key) |

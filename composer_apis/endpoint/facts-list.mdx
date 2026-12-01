@@ -1,0 +1,95 @@
+---
+title: 'List Facts'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/facts.list'
+description: "List what an assistant knows about people"
+---
+
+## Overview
+
+Lists facts in memory, such as a person's time zone or preferences. Memory is private to each assistant, so pass `agent` to see what one assistant knows.
+
+
+Operation name: `facts.list`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="agent" type="string" optional>
+  Only facts this assistant knows.
+  ```json Example
+  "agent": "my-assistant"
+  ```
+</ParamField>
+
+<ParamField body="subject" type="string" optional>
+  Only facts about this person (their id).
+</ParamField>
+
+<ParamField body="kind" type="string" optional>
+  `general`, `availability`, `preference` or `identity`.
+</ParamField>
+
+<ParamField body="scope" type="string" optional>
+  `user` (default, your own memory) or `org` (shared across the workspace).
+</ParamField>
+
+```json Example Request
+{
+  "agent": "my-assistant"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="[]" type="array">
+  The facts. Each has `id`, `kind`, `key`, `value`, `confidence`, `subject_id`, `data`, `updated_at` and `expires_at`. Expired facts are left out.
+</ResponseField>
+
+```json Example Success Response
+[
+  {
+    "id": "e2d1c0b9-a8f7-4e6d-5c4b-3a2f1e0d9c8b",
+    "kind": "identity",
+    "key": "timezone",
+    "value": "America/New_York",
+    "confidence": 1.0,
+    "subject_id": "5d1c3a52-8f1e-4b7e-9c0a-2a4f8e6b9d31",
+    "data": {},
+    "updated_at": "2026-11-21T08:00:00Z",
+    "expires_at": null
+  }
+]
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/facts.list' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"agent": "my-assistant"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation |

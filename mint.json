@@ -31,8 +31,16 @@
       "url": "documentation"
     },
     {
+      "name": "Composer",
+      "url": "composer"
+    },
+    {
       "name": "API Reference",
       "url": "api-reference"
+    },
+    {
+      "name": "Composer APIs",
+      "url": "composer_apis"
     },
     {
       "name": "Release Notes",
@@ -122,6 +130,148 @@
             "documentation/workspace-settings/persona-level-settings"
           ]
         },   
+    {
+      "group": "Getting Started with Composer",
+      "pages": [
+        "composer/introduction",
+        "composer/getting-started/quickstart",
+        "composer/getting-started/key-concepts",
+        "composer/getting-started/navigating-the-studio"
+      ]
+    },
+    {
+      "group": "Your Assistant",
+      "pages": [
+        "composer/assistant/templates",
+        "composer/assistant/what-it-can-do",
+        "composer/assistant/owner-and-visitor-sides",
+        "composer/assistant/confirmations",
+        "composer/assistant/handing-off-tasks",
+        "composer/assistant/skills-and-recipes",
+        "composer/assistant/voice"
+      ]
+    },
+    {
+      "group": "Memory",
+      "pages": [
+        "composer/memory/how-memory-works",
+        "composer/memory/vocabulary",
+        "composer/memory/computed-fields"
+      ]
+    },
+    {
+      "group": "For Businesses",
+      "pages": [
+        "composer/business/catalogue",
+        "composer/business/orders"
+      ]
+    },
+    {
+      "group": "Phone & Messaging",
+      "pages": [
+        "composer/phone/phone-lines",
+        "composer/phone/call-transfer",
+        "composer/phone/call-forwarding",
+        "composer/phone/whatsapp"
+      ]
+    },
+    {
+      "group": "Integrations",
+      "pages": [
+        "composer/integrations/google-and-microsoft"
+      ]
+    },
+    {
+      "group": "Workspace Admin",
+      "pages": [
+        "composer/admin/team-and-access",
+        "composer/admin/onboarding"
+      ]
+    },
+    {
+      "group": "Composer Release Notes",
+      "pages": [
+        "composer/release-notes/november-2026",
+        "composer/release-notes/october-2026",
+        "composer/release-notes/september-2026"
+      ]
+    },
+    {
+      "group": "Composer API Basics",
+      "pages": [
+        "composer_apis/introduction",
+        "composer_apis/authentication",
+        "composer_apis/list-operations"
+      ]
+    },
+    {
+      "group": "Agents & Chat",
+      "pages": [
+        "composer_apis/endpoint/agent-list",
+        "composer_apis/endpoint/agent-get",
+        "composer_apis/endpoint/agent-chat",
+        "composer_apis/chat-streaming",
+        "composer_apis/endpoint/run-cancel"
+      ]
+    },
+    {
+      "group": "Conversations",
+      "pages": [
+        "composer_apis/endpoint/conversation-create",
+        "composer_apis/endpoint/conversation-list",
+        "composer_apis/endpoint/conversation-messages"
+      ]
+    },
+    {
+      "group": "Knowledge",
+      "pages": [
+        "composer_apis/file-upload",
+        "composer_apis/endpoint/ingest-file",
+        "composer_apis/endpoint/knowledge-add",
+        "composer_apis/endpoint/knowledge-list",
+        "composer_apis/endpoint/knowledge-forget"
+      ]
+    },
+    {
+      "group": "Memory APIs",
+      "pages": [
+        "composer_apis/endpoint/facts-list",
+        "composer_apis/endpoint/fact-set",
+        "composer_apis/endpoint/fact-forget",
+        "composer_apis/endpoint/graph-recall"
+      ]
+    },
+    {
+      "group": "Events & Webhooks",
+      "pages": [
+        "composer_apis/endpoint/event-emit",
+        "composer_apis/inbound-webhooks",
+        "composer_apis/endpoint/webhook-deliveries",
+        "composer_apis/event-stream"
+      ]
+    },
+    {
+      "group": "Confirmations",
+      "pages": [
+        "composer_apis/endpoint/action-pending-list",
+        "composer_apis/endpoint/action-confirm",
+        "composer_apis/endpoint/action-cancel"
+      ]
+    },
+    {
+      "group": "Onboarding APIs",
+      "pages": [
+        "composer_apis/endpoint/onboarding-link",
+        "composer_apis/endpoint/onboarding-invite",
+        "composer_apis/onboarding-sessions"
+      ]
+    },
+    {
+      "group": "MCP",
+      "pages": [
+        "composer_apis/mcp"
+      ]
+    },
     {
       "group": "Personal AI APIs",
       "pages": [

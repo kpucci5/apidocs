@@ -1,0 +1,170 @@
+---
+title: 'Ingest File'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/ingest.file'
+description: "Add a document to an assistant's knowledge, or read it once"
+---
+
+## Overview
+
+Parses a file and either saves it to knowledge (`deep`, the default) so the assistant can recall it later, or returns its text without saving anything (`quick`).
+
+Supported formats: txt, md, html, pdf, docx, pptx, eml, csv and xlsx. Send the file inline as base64 (up to about 24 MB), or [upload it first](/composer_apis/file-upload) and pass its `uri`.
+
+<Note>
+  Changes data, so it needs a key that isn't read-only.
+</Note>
+
+
+Operation name: `ingest.file`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="filename" type="string" required>
+  The original file name. Used to detect the format.
+  ```json Example
+  "filename": "menu.pdf"
+  ```
+</ParamField>
+
+<ParamField body="uri" type="string" optional>
+  The `object_uri` from [Upload a File](/composer_apis/file-upload). Send this or `content_b64`.
+  ```json Example
+  "uri": "<object_uri from Upload a File>"
+  ```
+</ParamField>
+
+<ParamField body="content_b64" type="string" optional>
+  The file, base64-encoded. Send this or `uri`.
+</ParamField>
+
+<ParamField body="mode" type="string" optional>
+  `deep` (default) saves it to knowledge. `quick` returns the text and saves nothing.
+  ```json Example
+  "mode": "deep"
+  ```
+</ParamField>
+
+<ParamField body="agent" type="string" optional>
+  The assistant this file is for (deep mode).
+  ```json Example
+  "agent": "my-assistant"
+  ```
+</ParamField>
+
+<ParamField body="collection" type="string" optional>
+  The knowledge collection to save into (deep mode). Default `semantic`.
+</ParamField>
+
+<ParamField body="title" type="string" optional>
+  A title for the document.
+  ```json Example
+  "title": "Autumn menu"
+  ```
+</ParamField>
+
+<ParamField body="excerpt_chars" type="integer" optional>
+  Deep mode: also return up to this many characters of the text as `excerpt`, to pass straight to Chat as an attachment.
+  ```json Example
+  "excerpt_chars": 4000
+  ```
+</ParamField>
+
+<ParamField body="max_chars" type="integer" optional>
+  Quick mode: the most characters of text to return. Default 48,000.
+</ParamField>
+
+<ParamField body="subject" type="string" optional>
+  Deep mode: the id of the person the file is about. Defaults to the caller.
+</ParamField>
+
+<ParamField body="metadata" type="object" optional>
+  Extra details stored with the document (deep mode).
+</ParamField>
+
+```json Example Request
+{
+  "filename": "menu.pdf",
+  "uri": "<object_uri from Upload a File>",
+  "agent": "my-assistant",
+  "title": "Autumn menu",
+  "mode": "deep",
+  "excerpt_chars": 4000
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="documents" type="array">
+  Deep mode: the documents saved, each with `document_id` and `kind`.
+</ResponseField>
+
+<ResponseField name="chars" type="integer">
+  How many characters were parsed.
+</ResponseField>
+
+<ResponseField name="excerpt" type="string">
+  Deep mode with `excerpt_chars`: the start of the text.
+</ResponseField>
+
+<ResponseField name="excerpt_truncated" type="boolean">
+  True when the excerpt is shorter than the full text.
+</ResponseField>
+
+<ResponseField name="content" type="string">
+  Quick mode: the extracted text.
+</ResponseField>
+
+<ResponseField name="truncated" type="boolean">
+  Quick mode: true when `content` was cut to `max_chars`.
+</ResponseField>
+
+```json Example Success Response
+{
+  "documents": [
+    {
+      "document_id": "c41d2e7a-6b5f-4a3e-8d9c-0b1a2f3e4d5c",
+      "kind": "prose",
+      "chunks": 6
+    }
+  ],
+  "kind": "prose",
+  "parse_ms": 412,
+  "chars": 18240,
+  "excerpt": "Autumn menu. Pumpkin soup 6.50 ...",
+  "excerpt_truncated": true
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/ingest.file' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"filename": "menu.pdf", "uri": "<object_uri from Upload a File>", "agent": "my-assistant", "title": "Autumn menu", "mode": "deep", "excerpt_chars": 4000}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation (for example, a read-only key) |

@@ -1,0 +1,68 @@
+---
+title: 'Introduction'
+description: 'Build on Composer: chat with assistants, feed them knowledge, and react to events.'
+---
+
+The Composer API gives you the same operations the Composer Studio uses. You can chat with your assistants, manage their conversations and knowledge, read and write memory, start recipes with events, and hand out onboarding links.
+
+## Base URL
+
+```
+https://composer.personal.ai/lab/api/v1
+```
+
+## Making a request
+
+Almost everything in Composer is an **operation** with a name, like `agent.chat` or `knowledge.add`. Call any operation by sending its input as JSON to:
+
+```
+POST /op/{operation-name}
+```
+
+The response is the operation's output as JSON, with nothing wrapped around it.
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/agent.list' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{}'
+```
+
+A few things use their own routes: [streaming chat](/composer_apis/chat-streaming), [file upload](/composer_apis/file-upload), [inbound webhooks](/composer_apis/inbound-webhooks), the [event stream](/composer_apis/event-stream), [onboarding sessions](/composer_apis/onboarding-sessions) and the [MCP server](/composer_apis/mcp).
+
+## Finding operations
+
+This reference covers the operations most integrations need. To see every operation your key can use, with its input and output schemas, call [List Operations](/composer_apis/list-operations).
+
+## Errors
+
+Errors from `/op` come back as a plain-text message, not JSON.
+
+| Code | Meaning |
+| --- | --- |
+| 400 | The input doesn't match the operation's schema, or the operation failed. The message says why. |
+| 401 | Missing or invalid API key, or the session expired |
+| 403 | Your key isn't allowed to do this. For example, a read-only key calling an operation that changes data. |
+| 404 | No operation by that name |
+
+```text Example Error Response
+operation 'knowledge.add' mutates; this key is read-only
+```
+
+## Pagination
+
+Operations that page, such as [List Knowledge](/composer_apis/endpoint/knowledge-list), take `limit` and `before`. To get the next page, pass the oldest item's `created_at` as `before`. A page shorter than `limit` means there are no more.
+
+## Limits
+
+- Request bodies to `/op` can be up to 32 MB. Use [file upload](/composer_apis/file-upload) for larger files.
+- Inbound webhooks are limited to 120 events per minute per device.
+
+<CardGroup cols={2}>
+  <Card title="Authentication" icon="key" href="/composer_apis/authentication">
+    API keys and what each kind can do.
+  </Card>
+  <Card title="Chat" icon="message" href="/composer_apis/endpoint/agent-chat">
+    Send your first message to an assistant.
+  </Card>
+</CardGroup>

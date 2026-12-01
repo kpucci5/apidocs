@@ -1,0 +1,111 @@
+---
+title: 'Get Conversation Messages'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/conversation.messages'
+description: "Load a conversation's history"
+---
+
+## Overview
+
+Returns a conversation's messages, oldest first: each of your messages followed by the assistant's reply.
+
+
+Operation name: `conversation.messages`. Member keys can call it.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="conversation_id" type="string" required>
+  The conversation to load.
+  ```json Example
+  "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a"
+  ```
+</ParamField>
+
+<ParamField body="limit" type="integer" optional>
+  Maximum number of turns to return. Default 200.
+  ```json Example
+  "limit": 50
+  ```
+</ParamField>
+
+```json Example Request
+{
+  "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a",
+  "limit": 50
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="messages" type="array">
+  Oldest first. Each has `role` (`you` or `ea`) and `text`.
+</ResponseField>
+
+<ResponseField name="messages[].files" type="array">
+  On your messages: the names of files attached to that turn.
+</ResponseField>
+
+<ResponseField name="messages[].run_id" type="string">
+  On assistant messages: the run behind the reply.
+</ResponseField>
+
+<ResponseField name="messages[].graphics" type="array">
+  Pictures or charts the assistant drew in that reply.
+</ResponseField>
+
+<ResponseField name="messages[].places" type="array">
+  Places the assistant found on the map: `id`, `name`, `address`, `phone`, `website`, `maps_url`, `open_now`, `rating`. A place's small map is served at `GET /lab/api/v1/place/{id}/map`.
+</ResponseField>
+
+<ResponseField name="messages[].stopped" type="boolean">
+  True when the reply was stopped before it finished.
+</ResponseField>
+
+```json Example Success Response
+{
+  "messages": [
+    {
+      "role": "you",
+      "text": "What's on tomorrow?"
+    },
+    {
+      "role": "ea",
+      "text": "Tomorrow you have the dentist at 9:30 and Emma's swimming at 4pm.",
+      "run_id": "3f8e2a1b-7c6d-4e5f-9a8b-0c1d2e3f4a5b"
+    }
+  ]
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/conversation.messages' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a", "limit": 50}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation |

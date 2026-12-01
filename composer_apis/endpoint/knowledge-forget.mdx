@@ -1,0 +1,101 @@
+---
+title: 'Forget Knowledge'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/knowledge.forget'
+description: "Remove a document from knowledge"
+---
+
+## Overview
+
+Removes a document from knowledge. Choose how far it goes:
+
+| Mode | What it does |
+|---|---|
+| `withdraw` | Removes the content but keeps a record that the document existed and when it was withdrawn |
+| `delete` (default) | Removes the document entirely |
+| `erase` | Also removes the original uploaded file, facts that were extracted from it, and its text from past run records |
+
+<Note>
+  Changes data, so it needs a key that isn't read-only.
+</Note>
+
+
+Operation name: `knowledge.forget`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="document_id" type="string" required>
+  The document to remove, from List Knowledge.
+  ```json Example
+  "document_id": "c41d2e7a-6b5f-4a3e-8d9c-0b1a2f3e4d5c"
+  ```
+</ParamField>
+
+<ParamField body="mode" type="string" optional>
+  `withdraw`, `delete` (default) or `erase`.
+  ```json Example
+  "mode": "delete"
+  ```
+</ParamField>
+
+```json Example Request
+{
+  "document_id": "c41d2e7a-6b5f-4a3e-8d9c-0b1a2f3e4d5c",
+  "mode": "delete"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="document_id" type="string">
+  The document removed.
+</ResponseField>
+
+<ResponseField name="collection" type="string">
+  Its collection.
+</ResponseField>
+
+<ResponseField name="mode" type="string">
+  The mode used.
+</ResponseField>
+
+```json Example Success Response
+{
+  "document_id": "c41d2e7a-6b5f-4a3e-8d9c-0b1a2f3e4d5c",
+  "collection": "semantic",
+  "mode": "delete"
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/knowledge.forget' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"document_id": "c41d2e7a-6b5f-4a3e-8d9c-0b1a2f3e4d5c", "mode": "delete"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation (for example, a read-only key) |

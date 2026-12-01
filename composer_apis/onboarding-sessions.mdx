@@ -1,0 +1,87 @@
+---
+title: 'Onboarding Sessions'
+description: 'Run an onboarding conversation from your own app'
+---
+
+## Overview
+
+When someone opens an [onboarding link or invite](/composer_apis/endpoint/onboarding-link), they get Composer's setup page. To build your own setup experience instead, for example inside a mobile app, call the session routes directly.
+
+These routes need **no API key**. The token in the link is what grants access, and it only opens that one conversation. Errors come back as JSON: `{ "error": "..." }`.
+
+<Warning>
+  Treat a session token like a password. Don't log it or show it to anyone other than the person it's for.
+</Warning>
+
+## Starting from an invite
+
+```
+GET https://composer.personal.ai/onboard/i/{invite-token}
+```
+
+A browser is redirected to a new session. To get the session as JSON, send `Accept: application/json` or add `?format=json`. Each call starts a new session for a new person.
+
+## Talking to the setup assistant
+
+```
+POST https://composer.personal.ai/onboard/{token}/say
+```
+
+<ParamField body="message" type="string" required>
+  What the person said. Up to 4,000 characters.
+</ParamField>
+
+<ResponseField name="reply" type="string">
+  The setup assistant's reply.
+</ResponseField>
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/onboard/<token>/say' \
+--header 'Content-Type: application/json' \
+--data '{"message": "Hi, I am Drew"}'
+```
+
+| Code | Description |
+| --- | --- |
+| 400 | The message is empty |
+| 404 | The link has expired or been revoked |
+| 409 | The assistant is being built. Try again shortly. |
+| 422 | The message is longer than 4,000 characters |
+
+## Loading the conversation
+
+```
+GET https://composer.personal.ai/onboard/{token}/thread
+```
+
+Returns `{ "messages": [{ "role": "user" | "assistant", "content", "at" }] }`.
+
+## Checking progress
+
+```
+GET https://composer.personal.ai/onboard/{token}/status
+```
+
+Pass `?tz=` with the person's IANA time zone.
+
+## Claiming the person's key
+
+When setup has finished, claim the person's own API key so your app can keep talking to their new assistant.
+
+```
+POST https://composer.personal.ai/onboard/{token}/claim
+```
+
+<ResponseField name="api_key" type="string">
+  The person's key. It's returned only once, so store it securely.
+</ResponseField>
+
+<ResponseField name="kind" type="string">
+  `member` for a personal assistant. `admin` when the onboarding created a workspace.
+</ResponseField>
+
+<ResponseField name="agent" type="string">
+  The person's new assistant.
+</ResponseField>
+
+After claiming, the link stops working. Use the key with [Chat](/composer_apis/endpoint/agent-chat) from then on. Claiming before setup has finished returns `409`.

@@ -1,0 +1,127 @@
+---
+title: 'Set Fact'
+api: 'POST https://composer.personal.ai/lab/api/v1/op/fact.set'
+description: "Record something about a person"
+---
+
+## Overview
+
+Records a fact about a person in an assistant's memory. Pass a `fact_type` (one of your workspace's fields, see [Vocabulary](/composer/memory/vocabulary)) so the value is checked and stored on the person's record. Setting the same value again changes nothing.
+
+<Note>
+  Changes data, so it needs a key that isn't read-only.
+</Note>
+
+
+Operation name: `fact.set`.
+
+## Authorization
+<ParamField header="x-api-key" type="string" required>
+  Your Composer API key
+</ParamField>
+
+## Headers
+
+<ParamField header="Content-Type" type="string" required>
+  Must be set to application/json
+</ParamField>
+
+## Body
+
+<ParamField body="value" type="string" required>
+  The value to record.
+  ```json Example
+  "value": "America/Los_Angeles"
+  ```
+</ParamField>
+
+<ParamField body="fact_type" type="string" optional>
+  The field to record it as, such as `timezone`.
+  ```json Example
+  "fact_type": "timezone"
+  ```
+</ParamField>
+
+<ParamField body="agent" type="string" optional>
+  The assistant whose memory it goes into. Without it, no assistant will recall the fact.
+  ```json Example
+  "agent": "my-assistant"
+  ```
+</ParamField>
+
+<ParamField body="subject" type="string" optional>
+  The id of the person it is about. Defaults to the caller.
+</ParamField>
+
+<ParamField body="replaces" type="string" optional>
+  An old value this corrects. Facts with that value are forgotten.
+</ParamField>
+
+<ParamField body="expires_at" type="string" optional>
+  When the fact stops being true (RFC 3339).
+</ParamField>
+
+<ParamField body="confidence" type="number" optional>
+  How certain the fact is, 0–1. Default 1.
+</ParamField>
+
+```json Example Request
+{
+  "value": "America/Los_Angeles",
+  "fact_type": "timezone",
+  "agent": "my-assistant"
+}
+```
+
+---
+
+## Response
+
+<ResponseField name="fact_id" type="string">
+  The id of the recorded fact.
+</ResponseField>
+
+<ResponseField name="changed" type="boolean">
+  False when the value was already recorded.
+</ResponseField>
+
+<ResponseField name="replaced" type="array">
+  Facts this value replaced.
+</ResponseField>
+
+<ResponseField name="retired" type="array">
+  Facts forgotten because of `replaces`.
+</ResponseField>
+
+```json Example Success Response
+{
+  "fact_id": "e2d1c0b9-a8f7-4e6d-5c4b-3a2f1e0d9c8b",
+  "node": "5d1c3a52-8f1e-4b7e-9c0a-2a4f8e6b9d31",
+  "replaced": [],
+  "changed": true,
+  "fact_type": "timezone",
+  "retired": [],
+  "copied_to": []
+}
+```
+
+---
+
+## Example cURL
+
+```bash cURL
+curl --request POST 'https://composer.personal.ai/lab/api/v1/op/fact.set' \
+--header 'Content-Type: application/json' \
+--header 'x-api-key: <your-api-key>' \
+--data '{"value": "America/Los_Angeles", "fact_type": "timezone", "agent": "my-assistant"}'
+```
+
+---
+
+## Error Codes
+
+| Code | Description |
+| --- | --- |
+| 400 | The body doesn't match the fields above, or the operation failed. The response body says why. |
+| 401 | Missing or invalid API key |
+| 403 | This key isn't allowed to call this operation (for example, a read-only key) |

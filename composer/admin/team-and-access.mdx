@@ -1,0 +1,77 @@
+---
+title: "Team & Access"
+description: "Add people to your workspace and control what they can do."
+---
+
+Everyone who uses the Studio signs in with their own **key**. Each key is tied to one person, and it decides what that person can do.
+
+To manage your team, go to **Organization**. You need admin access.
+
+<Frame>
+  <img src="/composer_images/organization-tabs.png" alt="The Organization tabs: Users, Keys, Agents, Providers, Onboarding, Voice, Webhooks, Skills, Vocabulary, Packs, Classifiers" />
+</Frame>
+
+### Access levels
+
+| Access | What they can do |
+|---|---|
+| **Admin** | Everything in the workspace, including **Organization** and **Templates** |
+| **Member** | Use the Studio and their assistants, but not **Organization** or **Templates** |
+| **Read-only** | View, but not change anything |
+
+People who get an assistant through [onboarding](/composer/admin/onboarding) get a personal key that can only reach their own assistant.
+
+### Adding someone
+
+1. Go to **Organization** › **Users**.
+2. Enter their name, and optionally their email and phone.
+3. Click the **Add user** button.
+4. Copy the key that appears and pass it to them securely.
+
+<Warning>
+  The key is shown only once. If it's lost, create a new one with the **New key** button on their row.
+</Warning>
+
+New users start as **members**. To make someone an admin, create an admin key for them (see below).
+
+### Signing in
+
+Go to the Studio, enter your key under **API key**, and click **Sign in**. If you're inactive for a while, you're signed out automatically.
+
+<Frame>
+  <img src="/composer_images/sign-in.png" alt="The Studio sign-in screen with an API key field and a Sign in button" />
+</Frame>
+
+### Keys
+
+Go to **Organization** › **Keys** to see every key in the workspace, who it belongs to, its access, and when it was last used.
+
+To create a key:
+
+1. Enter a name.
+2. Choose who it's **For**, or **nobody (service key)** for a key used by another system.
+3. Tick **admin** or **read-only** if needed.
+4. Create it and copy the key. It's shown only once.
+
+To remove a key, click **Revoke**. It stops working straight away, and there's no confirmation step.
+
+You can see and manage your own keys any time in **Settings** › **My keys**. If you see a key there that you didn't create, revoke it.
+
+### Roles
+
+Roles control who can reach restricted documents and tools. In **Organization** › **Users**, each of your workspace's roles appears as a chip in the **Roles** column. Click a chip to give that person the role, or click it again to take it away.
+
+Roles don't make someone an admin. That comes from their key.
+
+{/* TODO: roles can't be created in the Studio yet — confirm what to tell admins who need a new role */}
+
+### When someone leaves
+
+1. In **Organization** › **Users**, click **Suspend** on their row. They lose all roles and access to anything restricted.
+2. In **Organization** › **Keys**, **Revoke** each of their keys.
+
+To bring someone back, click **Reactivate**.
+
+### Your profile
+
+Click the person icon in the top-right corner to see your name, workspace, roles and access level. You can also **Sign out** from here.
