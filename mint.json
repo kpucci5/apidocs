@@ -68,7 +68,7 @@
     {
       "group": "For Businesses",
       "pages": [
-        "composer/business/catalogue",
+        "composer/business/catalog",
         "composer/business/orders"
       ]
     },
