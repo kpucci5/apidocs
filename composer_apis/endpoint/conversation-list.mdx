@@ -6,7 +6,7 @@ description: "List conversations, newest first"
 
 ## Overview
 
-Lists conversations, newest first, optionally for one assistant. Once a conversation has been assessed (for example by the wrap-up after a call), it carries its outcome and the caller's mood at the end.
+Lists conversations, newest first, optionally for one agent. Once a conversation has been assessed (for example by the wrap-up after a call), it carries its outcome and the caller's mood at the end.
 
 
 Operation name: `conversation.list`. Member keys can call it.
@@ -25,15 +25,15 @@ Operation name: `conversation.list`. Member keys can call it.
 ## Body
 
 <ParamField body="agent_slug" type="string" optional>
-  Only list this assistant's conversations.
+  Only list this agent's conversations.
   ```json Example
-  "agent_slug": "my-assistant"
+  "agent_slug": "my-agent"
   ```
 </ParamField>
 
 ```json Example Request
 {
-  "agent_slug": "my-assistant"
+  "agent_slug": "my-agent"
 }
 ```
 
@@ -73,7 +73,7 @@ Operation name: `conversation.list`. Member keys can call it.
 curl --request POST 'https://composer.personal.ai/lab/api/v1/op/conversation.list' \
 --header 'Content-Type: application/json' \
 --header 'x-api-key: <your-api-key>' \
---data '{"agent_slug": "my-assistant"}'
+--data '{"agent_slug": "my-agent"}'
 ```
 
 ---

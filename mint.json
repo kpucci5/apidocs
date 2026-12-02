@@ -46,7 +46,7 @@
       ]
     },
     {
-      "group": "Your Assistant",
+      "group": "Your Agent",
       "pages": [
         "composer/assistant/templates",
         "composer/assistant/what-it-can-do",

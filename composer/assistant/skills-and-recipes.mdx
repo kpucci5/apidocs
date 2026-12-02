@@ -1,10 +1,10 @@
 ---
 title: "Skills & Recipes"
-description: "What your assistant can do when asked, and what happens on its own."
+description: "What your agent can do when asked, and what happens on its own."
 ---
 
-- A **skill** is something your assistant can do when it's needed, like looking up a meeting or sending a text. Your assistant decides when to use a skill based on its description.
-- A **recipe** is something that happens on its own. For example, when a call ends, your assistant writes a wrap-up.
+- A **skill** is something your agent can do when it's needed, like looking up a meeting or sending a text. Your agent decides when to use a skill based on its description.
+- A **recipe** is something that happens on its own. For example, when a call ends, your agent writes a wrap-up.
 
 Both live under **Recipes** in the top bar.
 
@@ -16,17 +16,17 @@ Both live under **Recipes** in the top bar.
 |---|---|
 | **On an event** | Recipes that run when something happens, like a call ending |
 | **On a schedule** | Recipes that run on a timer |
-| **On request** | Skills your assistants can use when asked |
+| **On request** | Skills your agents can use when asked |
 
-Turn on **Current agent only** to see just the selected assistant's recipes and skills.
+Turn on **Current agent only** to see just the selected agent's recipes and skills.
 
 ### Built-in recipes
 
-Every assistant comes with a few recipes:
+Every agent comes with a few recipes:
 
 - **Call wrap-up**: summarizes each call when it ends, so you can later ask "What did that caller want?"
 - **Text wrap-up**: does the same when a text conversation goes quiet.
-- **Memory**: how your assistant learns from conversations.
+- **Memory**: how your agent learns from conversations.
 
 Built-in recipes are marked **built in** or **from template**. You can turn them off, but not delete them. Once turned off, they stay off.
 
@@ -36,7 +36,7 @@ Built-in recipes are marked **built in** or **from template**. You can turn them
 2. Choose when it runs:
    - **Reactive**: when an event happens
    - **Scheduled**: every so often
-3. Choose who handles it: an assistant, or **the workspace**.
+3. Choose who handles it: an agent, or **the workspace**.
 4. Name it and save.
 5. Open it to add steps with **+ Add a step**. Use **Only carry on if…** to add a condition.
 6. Click **Test** to try it, then **Save**.
@@ -56,15 +56,15 @@ Each recipe has an on/off switch and a **run now** button. If a recipe fails rep
 When it's done, click **Open in the editor** to review it. A skill with problems shows **Not ready to turn on** and points out what needs fixing.
 
 <Warning>
-  Writing skills from a description is experimental. Review every step before giving the skill to an assistant.
+  Writing skills from a description is experimental. Review every step before giving the skill to an agent.
 </Warning>
 
-To give the new skill to an assistant, use **Give it to** at the end of the dialog.
+To give the new skill to an agent, use **Give it to** at the end of the dialog.
 
 ### Managing skills
 
 Open any skill to edit its description, try it with **Run it**, see recent calls, or **Export** it. The **enabled** / **disabled** switch turns a skill on or off for the whole workspace.
 
-To limit which skills one assistant can reach, open the assistant in **Agents**, go to **setup** › **Grant**, and turn groups of skills on or off. Grant only ever hides skills. It never adds new ones.
+To limit which skills one agent can reach, open the agent in **Agents**, go to **setup** › **Grant**, and turn groups of skills on or off. Grant only ever hides skills. It never adds new ones.
 
-{/* TODO: adding an existing skill to an assistant isn't in the Studio yet — confirm guidance */}
+{/* TODO: adding an existing skill to an agent isn't in the Studio yet — confirm guidance */}

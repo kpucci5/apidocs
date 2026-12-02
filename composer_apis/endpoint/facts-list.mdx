@@ -1,12 +1,12 @@
 ---
 title: 'List Facts'
 api: 'POST https://composer.personal.ai/lab/api/v1/op/facts.list'
-description: "List what an assistant knows about people"
+description: "List what an agent knows about people"
 ---
 
 ## Overview
 
-Lists facts in memory, such as a person's time zone or preferences. Memory is private to each assistant, so pass `agent` to see what one assistant knows.
+Lists facts in memory, such as a person's time zone or preferences. Memory is private to each agent, so pass `agent` to see what one agent knows.
 
 
 Operation name: `facts.list`.
@@ -25,9 +25,9 @@ Operation name: `facts.list`.
 ## Body
 
 <ParamField body="agent" type="string" optional>
-  Only facts this assistant knows.
+  Only facts this agent knows.
   ```json Example
-  "agent": "my-assistant"
+  "agent": "my-agent"
   ```
 </ParamField>
 
@@ -45,7 +45,7 @@ Operation name: `facts.list`.
 
 ```json Example Request
 {
-  "agent": "my-assistant"
+  "agent": "my-agent"
 }
 ```
 
@@ -81,7 +81,7 @@ Operation name: `facts.list`.
 curl --request POST 'https://composer.personal.ai/lab/api/v1/op/facts.list' \
 --header 'Content-Type: application/json' \
 --header 'x-api-key: <your-api-key>' \
---data '{"agent": "my-assistant"}'
+--data '{"agent": "my-agent"}'
 ```
 
 ---

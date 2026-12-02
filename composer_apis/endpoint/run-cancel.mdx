@@ -6,7 +6,7 @@ description: "Stop a reply while it is being written"
 
 ## Overview
 
-Stops a running reply at its next safe point. Whatever the assistant had already said is kept and marked as stopped. A streaming reply ends with `done` carrying `stopped: true`. Calling it again, or after the reply finished, returns the same result.
+Stops a running reply at its next safe point. Whatever the agent had already said is kept and marked as stopped. A streaming reply ends with `done` carrying `stopped: true`. Calling it again, or after the reply finished, returns the same result.
 
 
 Operation name: `run.cancel`. Member keys can call it.

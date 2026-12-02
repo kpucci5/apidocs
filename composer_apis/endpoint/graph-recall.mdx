@@ -1,12 +1,12 @@
 ---
 title: 'Preview Recall'
 api: 'POST https://composer.personal.ai/lab/api/v1/op/graph.recall'
-description: "See what an assistant would recall for a question"
+description: "See what an agent would recall for a question"
 ---
 
 ## Overview
 
-Shows what an assistant would bring to mind about the people and things a question mentions, before it answers. Use it to check why an assistant does or doesn't know something.
+Shows what an agent would bring to mind about the people and things a question mentions, before it answers. Use it to check why an agent does or doesn't know something.
 
 
 Operation name: `graph.recall`.
@@ -32,9 +32,9 @@ Operation name: `graph.recall`.
 </ParamField>
 
 <ParamField body="agent" type="string" optional>
-  Preview through this assistant's memory. Omit to see everything.
+  Preview through this agent's memory. Omit to see everything.
   ```json Example
-  "agent": "my-assistant"
+  "agent": "my-agent"
   ```
 </ParamField>
 
@@ -45,7 +45,7 @@ Operation name: `graph.recall`.
 ```json Example Request
 {
   "query": "Who does Priya report to?",
-  "agent": "my-assistant"
+  "agent": "my-agent"
 }
 ```
 
@@ -58,7 +58,7 @@ Operation name: `graph.recall`.
 </ResponseField>
 
 <ResponseField name="fused" type="string | null">
-  What the assistant would recall about them, as markdown.
+  What the agent would recall about them, as markdown.
 </ResponseField>
 
 ```json Example Success Response
@@ -82,7 +82,7 @@ Operation name: `graph.recall`.
 curl --request POST 'https://composer.personal.ai/lab/api/v1/op/graph.recall' \
 --header 'Content-Type: application/json' \
 --header 'x-api-key: <your-api-key>' \
---data '{"query": "Who does Priya report to?", "agent": "my-assistant"}'
+--data '{"query": "Who does Priya report to?", "agent": "my-agent"}'
 ```
 
 ---

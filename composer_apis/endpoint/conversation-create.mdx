@@ -1,12 +1,12 @@
 ---
 title: 'Create Conversation'
 api: 'POST https://composer.personal.ai/lab/api/v1/op/conversation.create'
-description: "Open a new conversation with an assistant"
+description: "Open a new conversation with an agent"
 ---
 
 ## Overview
 
-Opens a conversation (thread) with an assistant. Pass the returned `conversation_id` to [Chat](/composer_apis/endpoint/agent-chat) to talk in it.
+Opens a conversation (thread) with an agent. Pass the returned `conversation_id` to [Chat](/composer_apis/endpoint/agent-chat) to talk in it.
 
 
 Operation name: `conversation.create`. Member keys can call it.
@@ -25,9 +25,9 @@ Operation name: `conversation.create`. Member keys can call it.
 ## Body
 
 <ParamField body="agent_slug" type="string" required>
-  The assistant the conversation is with.
+  The agent the conversation is with.
   ```json Example
-  "agent_slug": "my-assistant"
+  "agent_slug": "my-agent"
   ```
 </ParamField>
 
@@ -51,7 +51,7 @@ Operation name: `conversation.create`. Member keys can call it.
 
 ```json Example Request
 {
-  "agent_slug": "my-assistant",
+  "agent_slug": "my-agent",
   "title": "Weekly planning"
 }
 ```
@@ -78,7 +78,7 @@ Operation name: `conversation.create`. Member keys can call it.
 curl --request POST 'https://composer.personal.ai/lab/api/v1/op/conversation.create' \
 --header 'Content-Type: application/json' \
 --header 'x-api-key: <your-api-key>' \
---data '{"agent_slug": "my-assistant", "title": "Weekly planning"}'
+--data '{"agent_slug": "my-agent", "title": "Weekly planning"}'
 ```
 
 ---

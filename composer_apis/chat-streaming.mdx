@@ -1,12 +1,12 @@
 ---
 title: 'Chat (Streaming)'
 api: 'POST https://composer.personal.ai/lab/api/v1/agent.chat/stream'
-description: 'Receive an assistant reply as it is written'
+description: 'Receive an agent reply as it is written'
 ---
 
 ## Overview
 
-Takes the same body as [Chat](/composer_apis/endpoint/agent-chat), but streams the reply back as [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) while the assistant writes it. Member keys can use it.
+Takes the same body as [Chat](/composer_apis/endpoint/agent-chat), but streams the reply back as [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) while the agent writes it. Member keys can use it.
 
 ## Authorization
 <ParamField header="x-api-key" type="string" required>
@@ -16,7 +16,7 @@ Takes the same body as [Chat](/composer_apis/endpoint/agent-chat), but streams t
 ## Body
 
 <ParamField body="agent_slug" type="string" required>
-  The assistant to talk to.
+  The agent to talk to.
 </ParamField>
 
 <ParamField body="conversation_id" type="string" required>
@@ -41,7 +41,7 @@ Takes the same body as [Chat](/composer_apis/endpoint/agent-chat), but streams t
 
 ```json Example Request
 {
-  "agent_slug": "my-assistant",
+  "agent_slug": "my-agent",
   "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a",
   "message": "Draw a chart of my sessions for the last six weeks",
   "timezone": "America/New_York"
@@ -57,10 +57,10 @@ The response is `text/event-stream`. Each event has a name and data:
 | Event | Data | When |
 | --- | --- | --- |
 | `run` | `{ "run_id" }` | Always first. Keep `run_id` to [stop the reply](/composer_apis/endpoint/run-cancel). |
-| `goal` | `{ "goal", "conversation_id" }` | The message opened or continued something the assistant is arranging with you. Send follow-ups to this `conversation_id`. |
-| `activity` | `{ "label", "iteration", "tool" }` | The assistant is using a tool, such as searching the web |
+| `goal` | `{ "goal", "conversation_id" }` | The message opened or continued something the agent is arranging with you. Send follow-ups to this `conversation_id`. |
+| `activity` | `{ "label", "iteration", "tool" }` | The agent is using a tool, such as searching the web |
 | `token` | Plain text, not JSON | The next piece of the reply |
-| `connect` | JSON | The assistant needs you to connect an account first |
+| `connect` | JSON | The agent needs you to connect an account first |
 | `done` | JSON, see below | The reply is complete |
 | `error` | Plain text | Something went wrong |
 
@@ -118,7 +118,7 @@ data: {"response":"Here it is.","run_id":"3f8e2a1b-7c6d-4e5f-9a8b-0c1d2e3f4a5b",
 curl --no-buffer --request POST 'https://composer.personal.ai/lab/api/v1/agent.chat/stream' \
 --header 'Content-Type: application/json' \
 --header 'x-api-key: <your-api-key>' \
---data '{"agent_slug": "my-assistant", "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a", "message": "Draw a chart of my sessions for the last six weeks"}'
+--data '{"agent_slug": "my-agent", "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a", "message": "Draw a chart of my sessions for the last six weeks"}'
 ```
 
 ---
@@ -130,4 +130,4 @@ curl --no-buffer --request POST 'https://composer.personal.ai/lab/api/v1/agent.c
 | 400 | `conversation_id` isn't a valid id |
 | 401 | Missing or invalid API key |
 | 403 | This key can't post in this conversation |
-| 404 | No assistant or conversation with that id |
+| 404 | No agent or conversation with that id |

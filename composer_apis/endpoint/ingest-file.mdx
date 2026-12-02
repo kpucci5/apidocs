@@ -1,12 +1,12 @@
 ---
 title: 'Ingest File'
 api: 'POST https://composer.personal.ai/lab/api/v1/op/ingest.file'
-description: "Add a document to an assistant's knowledge, or read it once"
+description: "Add a document to an agent's knowledge, or read it once"
 ---
 
 ## Overview
 
-Parses a file and either saves it to knowledge (`deep`, the default) so the assistant can recall it later, or returns its text without saving anything (`quick`).
+Parses a file and either saves it to knowledge (`deep`, the default) so the agent can recall it later, or returns its text without saving anything (`quick`).
 
 Supported formats: txt, md, html, pdf, docx, pptx, eml, csv and xlsx. Send the file inline as base64 (up to about 24 MB), or [upload it first](/composer_apis/file-upload) and pass its `uri`.
 
@@ -56,9 +56,9 @@ Operation name: `ingest.file`.
 </ParamField>
 
 <ParamField body="agent" type="string" optional>
-  The assistant this file is for (deep mode).
+  The agent this file is for (deep mode).
   ```json Example
-  "agent": "my-assistant"
+  "agent": "my-agent"
   ```
 </ParamField>
 
@@ -96,7 +96,7 @@ Operation name: `ingest.file`.
 {
   "filename": "menu.pdf",
   "uri": "<object_uri from Upload a File>",
-  "agent": "my-assistant",
+  "agent": "my-agent",
   "title": "Autumn menu",
   "mode": "deep",
   "excerpt_chars": 4000
@@ -156,7 +156,7 @@ Operation name: `ingest.file`.
 curl --request POST 'https://composer.personal.ai/lab/api/v1/op/ingest.file' \
 --header 'Content-Type: application/json' \
 --header 'x-api-key: <your-api-key>' \
---data '{"filename": "menu.pdf", "uri": "<object_uri from Upload a File>", "agent": "my-assistant", "title": "Autumn menu", "mode": "deep", "excerpt_chars": 4000}'
+--data '{"filename": "menu.pdf", "uri": "<object_uri from Upload a File>", "agent": "my-agent", "title": "Autumn menu", "mode": "deep", "excerpt_chars": 4000}'
 ```
 
 ---

@@ -1,9 +1,9 @@
 ---
 title: "Setting Up Onboarding"
-description: "Build the guided setup that turns a new customer into someone with their own assistant."
+description: "Build the guided setup that turns a new customer into someone with their own agent."
 ---
 
-An **onboarding** is the guided conversation a new person goes through to get their own assistant. You decide what it asks, where it runs, how its page looks and what gets built at the end. People reach it through a link, a QR code or a phone number.
+An **onboarding** is the guided conversation a new person goes through to get their own agent. You decide what it asks, where it runs, how its page looks and what gets built at the end. People reach it through a link, a QR code or a phone number.
 
 To manage onboardings, go to **Organization** › **Onboarding**. You need admin access.
 
@@ -17,7 +17,7 @@ The **onboardings** view lists each onboarding with what it creates, its channel
 
 <Steps>
   <Step title="Start a new one">
-    Click **New onboarding**. Give it a name and a page title. Then choose the template it talks as (usually **Onboarder**) and the assistant it builds at the end, for example **Core Assistant**. To only collect answers without building anything, choose **— nothing, it only collects —**.
+    Click **New onboarding**. Give it a name and a page title. Then choose the template it talks as (usually **Onboarder**) and the agent it builds at the end, for example **Core Assistant**. To only collect answers without building anything, choose **— nothing, it only collects —**.
   </Step>
   <Step title="Add what it collects">
     The first stage is always the person. Click **Add a stage** to collect more, such as their business or a list of family members. Each stage asks about one kind of thing, either **one object** or **a list**.
@@ -48,30 +48,30 @@ The editor has seven numbered sections.
 
 #### 1. Who talks
 
-The template the setup conversation talks as, the assistant it creates at the end, and the list of things it says the new assistant will be able to do.
+The template the setup conversation talks as, the agent it creates at the end, and the list of things it says the new agent will be able to do.
 
 #### 2. What it collects
 
 The questions, stage by stage.
 
-- **How questions are asked.** Choose **asked exactly as written**, or **in the assistant's own words** so the setup assistant phrases each question itself.
+- **How questions are asked.** Choose **asked exactly as written**, or **in the assistant's own words** so the setup agent phrases each question itself.
 - **Question wording.** Edit the wording and click **save**. To change the wording for this onboarding only, use **word it for this stage**.
 - **Why I ask.** Add a short note that appears under the question.
 - **Tap-to-answer choices.** Add pills that people can tap instead of typing.
 - **Optional questions.** Tick **ask** to include an optional question. People can easily decline it.
 - **Uploads.** Tick **people can upload a file of them** to let people fill a list from a file. Each row becomes an entry.
-- **Look it up.** Let the setup assistant search the web or the map and offer what it finds. It's only recorded when the person presses **Use these**.
+- **Look it up.** Let the setup agent search the web or the map and offer what it finds. It's only recorded when the person presses **Use these**.
 
 Which questions exist, and whether each is required or optional, is set in **Organization** › **Vocabulary**. See [Vocabulary](/composer/memory/vocabulary).
 
-Click **Add documents** to add a stage where people upload documents. Choose whether they go into the assistant's **knowledge base**, and whether they're **for the assistant only** or **callers hear it too**.
+Click **Add documents** to add a stage where people upload documents. Choose whether they go into the agent's **knowledge base**, and whether they're **for the assistant only** or **callers hear it too**.
 
 Click **Add a check-in** to ask follow-up questions about each entry in an earlier list. For example, after "Who lives with you?" collects Ela and Bella, a check-in can ask about Ela's week and then Bella's.
 
 - **for each of**: the earlier list it asks about. If the list is empty, the check-in is skipped.
 - **asked**: **during setup**, or **after setup, as check-ins**. Check-ins arrive as cards, up to the number you set per check-in, one a day.
 - **it**: **keeps entries on their schedule**, for things like activities and routines, or **asks fields of each**.
-- **questions**: **as written**, or **the assistant writes them**. Add a **hint** to steer what the assistant asks about.
+- **questions**: **as written**, or **the assistant writes them**. Add a **hint** to steer what the agent asks about.
 
 A list question can be answered all at once ("Ela, Bella and my mom"). People can tap **That's all** when there's no one else to add.
 
@@ -89,11 +89,11 @@ You can **revoke** a link or **stop** an invite at any time. Links and invites o
 
 #### 5. Where the answers land
 
-Where each answer is saved: on the person, the business, their workspace, the assistant, what it knows, or what callers may hear. Tick **This sets up a business** to build a workspace for a business.
+Where each answer is saved: on the person, the business, their workspace, the agent, what it knows, or what callers may hear. Tick **This sets up a business** to build a workspace for a business.
 
-For a list of people, choose **role from** to pick which answer says who each one is to the person, such as *daughter* or *nanny*. Then choose a **category**, like family, household or service. A role the assistant already knows keeps its own category. Without a category, the people in the list aren't connected to the person.
+For a list of people, choose **role from** to pick which answer says who each one is to the person, such as *daughter* or *nanny*. Then choose a **category**, like family, household or service. A role the agent already knows keeps its own category. Without a category, the people in the list aren't connected to the person.
 
-Anything a person mentions that isn't a direct answer is kept too, so their assistant knows it from the start.
+Anything a person mentions that isn't a direct answer is kept too, so their agent knows it from the start.
 
 #### 6. What happens at the end
 
@@ -102,20 +102,20 @@ The steps that run once all the answers are in. Choose from **add a step…**:
 | Step | What it does |
 |---|---|
 | create workspace | Creates a workspace for the business |
-| create agent | Builds the assistant |
+| create agent | Builds the agent |
 | make receptionist | Sets up the caller-facing side |
-| order number / attach number / provision number | Gets a phone number and attaches it to the assistant |
+| order number / attach number / provision number | Gets a phone number and attaches it to the agent |
 | connect service | Asks the person to sign in with Google or Microsoft |
 | forward calls | Walks the person through [call forwarding](/composer/phone/call-forwarding) |
-| send contact card | Sends the person a contact card for their assistant |
-| hand over | Gives the person their assistant and continues the conversation with it |
+| send contact card | Sends the person a contact card for their agent |
+| hand over | Gives the person their agent and continues the conversation with it |
 | share key | Shows the person their personal access key |
 
 Use **↑** and **↓** to reorder steps. A step order that can't work is refused with an explanation. Steps added automatically appear dashed. Click **place it** to put one where you want it.
 
 #### 7. How its page looks
 
-- **Branding**: the name in the header, what the assistant is called, a badge image, and light or dark colors.
+- **Branding**: the name in the header, what the agent is called, a badge image, and light or dark colors.
 - **Intro screen**: an opening line, a start button, and what the person will get. Leave the title empty for no intro screen.
 - **Skin**: download the stock skin, upload your own, or go **back to stock**.
 

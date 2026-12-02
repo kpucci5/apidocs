@@ -1,12 +1,12 @@
 ---
 title: 'Add Knowledge'
 api: 'POST https://composer.personal.ai/lab/api/v1/op/knowledge.add'
-description: "Teach an assistant a piece of text"
+description: "Teach an agent a piece of text"
 ---
 
 ## Overview
 
-Saves a piece of text to a knowledge collection so the assistant can recall it. Pass `document_id` to add to an existing document instead of creating a new one.
+Saves a piece of text to a knowledge collection so the agent can recall it. Pass `document_id` to add to an existing document instead of creating a new one.
 
 <Note>
   Changes data, so it needs a key that isn't read-only.
@@ -36,9 +36,9 @@ Operation name: `knowledge.add`.
 </ParamField>
 
 <ParamField body="agent" type="string" optional>
-  The assistant this knowledge is for.
+  The agent this knowledge is for.
   ```json Example
-  "agent": "my-assistant"
+  "agent": "my-agent"
   ```
 </ParamField>
 
@@ -64,7 +64,7 @@ Operation name: `knowledge.add`.
 ```json Example Request
 {
   "content": "We close at 3pm on public holidays.",
-  "agent": "my-assistant",
+  "agent": "my-agent",
   "title": "Holiday hours"
 }
 ```
@@ -96,7 +96,7 @@ Operation name: `knowledge.add`.
 curl --request POST 'https://composer.personal.ai/lab/api/v1/op/knowledge.add' \
 --header 'Content-Type: application/json' \
 --header 'x-api-key: <your-api-key>' \
---data '{"content": "We close at 3pm on public holidays.", "agent": "my-assistant", "title": "Holiday hours"}'
+--data '{"content": "We close at 3pm on public holidays.", "agent": "my-agent", "title": "Holiday hours"}'
 ```
 
 ---

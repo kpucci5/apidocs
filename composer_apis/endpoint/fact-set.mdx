@@ -6,7 +6,7 @@ description: "Record something about a person"
 
 ## Overview
 
-Records a fact about a person in an assistant's memory. Pass a `fact_type` (one of your workspace's fields, see [Vocabulary](/composer/memory/vocabulary)) so the value is checked and stored on the person's record. Setting the same value again changes nothing.
+Records a fact about a person in an agent's memory. Pass a `fact_type` (one of your workspace's fields, see [Vocabulary](/composer/memory/vocabulary)) so the value is checked and stored on the person's record. Setting the same value again changes nothing.
 
 <Note>
   Changes data, so it needs a key that isn't read-only.
@@ -43,9 +43,9 @@ Operation name: `fact.set`.
 </ParamField>
 
 <ParamField body="agent" type="string" optional>
-  The assistant whose memory it goes into. Without it, no assistant will recall the fact.
+  The agent whose memory it goes into. Without it, no agent will recall the fact.
   ```json Example
-  "agent": "my-assistant"
+  "agent": "my-agent"
   ```
 </ParamField>
 
@@ -69,7 +69,7 @@ Operation name: `fact.set`.
 {
   "value": "America/Los_Angeles",
   "fact_type": "timezone",
-  "agent": "my-assistant"
+  "agent": "my-agent"
 }
 ```
 
@@ -113,7 +113,7 @@ Operation name: `fact.set`.
 curl --request POST 'https://composer.personal.ai/lab/api/v1/op/fact.set' \
 --header 'Content-Type: application/json' \
 --header 'x-api-key: <your-api-key>' \
---data '{"value": "America/Los_Angeles", "fact_type": "timezone", "agent": "my-assistant"}'
+--data '{"value": "America/Los_Angeles", "fact_type": "timezone", "agent": "my-agent"}'
 ```
 
 ---

@@ -21,7 +21,7 @@ GET https://composer.personal.ai/onboard/i/{invite-token}
 
 A browser is redirected to a new session. To get the session as JSON, send `Accept: application/json` or add `?format=json`. Each call starts a new session for a new person.
 
-## Talking to the setup assistant
+## Talking to the setup agent
 
 ```
 POST https://composer.personal.ai/onboard/{token}/say
@@ -32,7 +32,7 @@ POST https://composer.personal.ai/onboard/{token}/say
 </ParamField>
 
 <ResponseField name="reply" type="string">
-  The setup assistant's reply.
+  The setup agent's reply.
 </ResponseField>
 
 ```bash cURL
@@ -45,7 +45,7 @@ curl --request POST 'https://composer.personal.ai/onboard/<token>/say' \
 | --- | --- |
 | 400 | The message is empty |
 | 404 | The link has expired or been revoked |
-| 409 | The assistant is being built. Try again shortly. |
+| 409 | The agent is being built. Try again shortly. |
 | 422 | The message is longer than 4,000 characters |
 
 ## Loading the conversation
@@ -66,7 +66,7 @@ Pass `?tz=` with the person's IANA time zone.
 
 ## Claiming the person's key
 
-When setup has finished, claim the person's own API key so your app can keep talking to their new assistant.
+When setup has finished, claim the person's own API key so your app can keep talking to their new agent.
 
 ```
 POST https://composer.personal.ai/onboard/{token}/claim
@@ -77,11 +77,11 @@ POST https://composer.personal.ai/onboard/{token}/claim
 </ResponseField>
 
 <ResponseField name="kind" type="string">
-  `member` for a personal assistant. `admin` when the onboarding created a workspace.
+  `member` for a personal agent. `admin` when the onboarding created a workspace.
 </ResponseField>
 
 <ResponseField name="agent" type="string">
-  The person's new assistant.
+  The person's new agent.
 </ResponseField>
 
 After claiming, the link stops working. Use the key with [Chat](/composer_apis/endpoint/agent-chat) from then on. Claiming before setup has finished returns `409`.

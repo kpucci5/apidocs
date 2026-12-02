@@ -22,7 +22,7 @@ Admins create keys in the Studio under **Organization** › **Keys**. You can se
 | **Admin** | Every operation in the workspace, including admin-only ones like creating onboarding links |
 | **Standard** | Every operation that isn't admin-only. This is the key a Studio user with member access has. |
 | **Read-only** | Only operations that don't change anything |
-| **Member key** | A person's own key, from [onboarding](/composer_apis/onboarding-sessions#claiming-the-persons-key). It can only chat with their own assistant: [Chat](/composer_apis/endpoint/agent-chat), [Chat (Streaming)](/composer_apis/chat-streaming), [Create Conversation](/composer_apis/endpoint/conversation-create), [List Conversations](/composer_apis/endpoint/conversation-list), [Get Conversation Messages](/composer_apis/endpoint/conversation-messages), [Stop a Reply](/composer_apis/endpoint/run-cancel), and revoking its own key. |
+| **Member key** | A person's own key, from [onboarding](/composer_apis/onboarding-sessions#claiming-the-persons-key). It can only chat with their own agent: [Chat](/composer_apis/endpoint/agent-chat), [Chat (Streaming)](/composer_apis/chat-streaming), [Create Conversation](/composer_apis/endpoint/conversation-create), [List Conversations](/composer_apis/endpoint/conversation-list), [Get Conversation Messages](/composer_apis/endpoint/conversation-messages), [Stop a Reply](/composer_apis/endpoint/run-cancel), and revoking its own key. |
 | **Webhook** | Only sends events to [Inbound Webhooks](/composer_apis/inbound-webhooks) for one device. It can't call operations. |
 
 A key that tries something it isn't allowed to do gets a `403` with a message explaining why.

@@ -6,7 +6,7 @@ description: "Load a conversation's history"
 
 ## Overview
 
-Returns a conversation's messages, oldest first: each of your messages followed by the assistant's reply.
+Returns a conversation's messages, oldest first: each of your messages followed by the agent's reply.
 
 
 Operation name: `conversation.messages`. Member keys can call it.
@@ -58,15 +58,15 @@ Operation name: `conversation.messages`. Member keys can call it.
 </ResponseField>
 
 <ResponseField name="messages[].run_id" type="string">
-  On assistant messages: the run behind the reply.
+  On agent messages: the run behind the reply.
 </ResponseField>
 
 <ResponseField name="messages[].graphics" type="array">
-  Pictures or charts the assistant drew in that reply.
+  Pictures or charts the agent drew in that reply.
 </ResponseField>
 
 <ResponseField name="messages[].places" type="array">
-  Places the assistant found on the map: `id`, `name`, `address`, `phone`, `website`, `maps_url`, `open_now`, `rating`. A place's small map is served at `GET /lab/api/v1/place/{id}/map`.
+  Places the agent found on the map: `id`, `name`, `address`, `phone`, `website`, `maps_url`, `open_now`, `rating`. A place's small map is served at `GET /lab/api/v1/place/{id}/map`.
 </ResponseField>
 
 <ResponseField name="messages[].stopped" type="boolean">

@@ -1,12 +1,12 @@
 ---
 title: 'List Agents'
 api: 'POST https://composer.personal.ai/lab/api/v1/op/agent.list'
-description: "List every assistant in your workspace"
+description: "List every agent in your workspace"
 ---
 
 ## Overview
 
-Returns every assistant (agent) in the workspace, newest first, including where each one stands against the template it was built from.
+Returns every agent in the workspace, newest first, including where each one stands against the template it was built from.
 
 
 Operation name: `agent.list`.
@@ -35,11 +35,11 @@ No fields. Send an empty JSON object.
 ## Response
 
 <ResponseField name="agents" type="array">
-  The assistants, newest first. Each has `id`, `slug`, `display_name`, `config`, `created_at` and `template`.
+  The agents, newest first. Each has `id`, `slug`, `display_name`, `config`, `created_at` and `template`.
 </ResponseField>
 
 <ResponseField name="agents[].template" type="object | null">
-  `{ name, version, current_version, behind, onboarding }`. `behind` is true when a template upgrade is waiting. Null for an assistant built from no template.
+  `{ name, version, current_version, behind, onboarding }`. `behind` is true when a template upgrade is waiting. Null for an agent built from no template.
 </ResponseField>
 
 ```json Example Success Response
@@ -47,7 +47,7 @@ No fields. Send an empty JSON object.
   "agents": [
     {
       "id": "0b6f6f0e-2c1a-4c55-9d2a-6b8f1d1f2a10",
-      "slug": "my-assistant",
+      "slug": "my-agent",
       "display_name": "Iris",
       "config": {},
       "created_at": "2026-11-20T15:04:05Z",

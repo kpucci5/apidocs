@@ -1,14 +1,14 @@
 ---
 title: 'Chat'
 api: 'POST https://composer.personal.ai/lab/api/v1/op/agent.chat'
-description: "Send a message to an assistant and get its reply"
+description: "Send a message to an agent and get its reply"
 ---
 
 ## Overview
 
-Sends one message to an assistant in a conversation and returns the reply once it is complete. To receive the reply as it is written, use [Chat (Streaming)](/composer_apis/chat-streaming).
+Sends one message to an agent in a conversation and returns the reply once it is complete. To receive the reply as it is written, use [Chat (Streaming)](/composer_apis/chat-streaming).
 
-The reply's `conversation_id` can differ from the one you sent, for example when your message continues something the assistant is [already arranging with you](/composer/assistant/handing-off-tasks#when-your-assistant-needs-more-from-you). Send follow-up messages to the returned `conversation_id`.
+The reply's `conversation_id` can differ from the one you sent, for example when your message continues something the agent is [already arranging with you](/composer/assistant/handing-off-tasks#when-your-agent-needs-more-from-you). Send follow-up messages to the returned `conversation_id`.
 
 
 Operation name: `agent.chat`. Member keys can call it.
@@ -27,9 +27,9 @@ Operation name: `agent.chat`. Member keys can call it.
 ## Body
 
 <ParamField body="agent_slug" type="string" required>
-  The assistant to talk to.
+  The agent to talk to.
   ```json Example
-  "agent_slug": "my-assistant"
+  "agent_slug": "my-agent"
   ```
 </ParamField>
 
@@ -68,7 +68,7 @@ Operation name: `agent.chat`. Member keys can call it.
 
 ```json Example Request
 {
-  "agent_slug": "my-assistant",
+  "agent_slug": "my-agent",
   "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a",
   "message": "What's on tomorrow?",
   "timezone": "America/New_York"
@@ -80,7 +80,7 @@ Operation name: `agent.chat`. Member keys can call it.
 ## Response
 
 <ResponseField name="response" type="string">
-  The assistant's reply.
+  The agent's reply.
 </ResponseField>
 
 <ResponseField name="conversation_id" type="string">
@@ -100,7 +100,7 @@ Operation name: `agent.chat`. Member keys can call it.
 </ResponseField>
 
 <ResponseField name="goal" type="object">
-  Present when the message opened or continued something the assistant is arranging with you.
+  Present when the message opened or continued something the agent is arranging with you.
 </ResponseField>
 
 ```json Example Success Response
@@ -121,7 +121,7 @@ Operation name: `agent.chat`. Member keys can call it.
 curl --request POST 'https://composer.personal.ai/lab/api/v1/op/agent.chat' \
 --header 'Content-Type: application/json' \
 --header 'x-api-key: <your-api-key>' \
---data '{"agent_slug": "my-assistant", "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a", "message": "What'\''s on tomorrow?", "timezone": "America/New_York"}'
+--data '{"agent_slug": "my-agent", "conversation_id": "9a2b7c1e-4d3f-4e8a-b6c5-1f0e2d3c4b5a", "message": "What'\''s on tomorrow?", "timezone": "America/New_York"}'
 ```
 
 ---
